@@ -1,9 +1,9 @@
 // Search engine settings: the site address, and the title and description Google shows for each page.
-// Change SITE_URL once the site has its final domain (e.g. https://godswillakpan.com); the sitemap,
+// SITE_URL is the site's live address; the sitemap,
 // canonical links and social previews all use it.
 import { profile } from './content'
 
-export const SITE_URL = 'https://gee-akpan-portofolio.vercel.app'
+export const SITE_URL = 'https://geeakpan.co'
 
 export type PageMeta = { id: string; path: string; title: string; description: string }
 
