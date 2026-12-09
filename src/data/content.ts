@@ -35,11 +35,6 @@ export const profile = {
   last: 'Akpan',
   headline:
     'Product manager, growth marketer, community builder and developer advocate who also writes the code. For more than six years I have grown and built digital products: growth strategy, customer acquisition and go-to-market for technology companies and startups, ecosystem growth for platforms such as Alchemy, and marketplaces and hiring platforms I built myself. I build with React, Next.js and TypeScript, and write Solidity smart contracts.',
-  current: {
-    before: "I'm currently Lead Engineer (Developer / Product Manager) on ",
-    link: { label: 'Mypluggg', href: 'https://mypluggg.xyz' },
-    after: ', a marketplace for Nigerian digital earners with a web app and an Android/iOS app on one backend.',
-  },
   availability: 'Open to growth marketing, product, community and engineering roles · remote or Nigeria',
   email: 'godswillakp18@gmail.com',
   /** Cal.com event page. Set its availability on Cal.com to Mon-Sat, 9am-5pm (Africa/Lagos), 30-minute slots. */

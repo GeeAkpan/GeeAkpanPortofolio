@@ -10,7 +10,6 @@ import { MemoriesTeaser } from './Memories'
 import { LatestWriting } from './Writing'
 
 export function Overview() {
-  const { current } = profile
   return (
     <>
       <div className="hero">
@@ -20,11 +19,6 @@ export function Overview() {
         <div className="hero__grid">
           <div>
             <p>{profile.headline}</p>
-            <p>
-              {current.before}
-              <a href={current.link.href}>{current.link.label}</a>
-              {current.after}
-            </p>
             <div className="avail">
               <i aria-hidden="true" />
               {profile.availability}
