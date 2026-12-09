@@ -47,7 +47,7 @@ export const memories: Memory[] = [
     title: "Innovate'24",
     place: 'Vinpy Event Centre, Nigeria',
     kind: 'Host',
-    text: "Hosted and spoke at FTLD's Innovate'24 conference, which drew more than 2,000 attendees.",
+    text: "Hosted and spoke at FTLD's Innovate'24 conference, which drew more than 1,700 attendees. I hosted Innovate'25 the year after, with more than 5,000 attendees across three days.",
     photos: [photos.innovateSpeaking.src, photos.innovatePodium.src],
   },
   {

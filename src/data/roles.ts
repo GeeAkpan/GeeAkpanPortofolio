@@ -27,6 +27,196 @@ export type Role = {
 
 export const roles: Role[] = [
   {
+    id: 'growth',
+    photo: photos.radio,
+    nav: 'Growth',
+    title: 'Growth Marketing',
+    summary: 'Growth strategy, performance marketing and go-to-market: attracting customers, improving conversion and keeping them.',
+    intro: [
+      "I'm a growth marketer with 6+ years in growth strategy, customer acquisition, go-to-market and business development. I plan the growth programme and run it hands-on, from the first channel test to the report on what it returned.",
+      'I work across performance marketing, paid advertising, CRM and marketing automation, conversion rate optimisation, lifecycle campaigns and analytics, for technology companies and emerging businesses, including Web3 ecosystems.',
+    ],
+    stats: [
+      { value: '6+ yrs', label: 'in growth marketing, since 2020' },
+      { value: '170K+', label: 'developer community members (Alchemy)' },
+      { value: '5,000+', label: "attendees at Innovate'25, which I hosted" },
+      { value: '500', label: 'certified ambassadors trained (Equilibrium)' },
+    ],
+    capabilities: [
+      {
+        title: 'Growth & go-to-market strategy',
+        text: 'Finding where growth will come from and planning how to get there.',
+        bullets: ['Growth marketing and GTM strategy', 'Market, competitor and audience research', 'Product marketing and positioning'],
+      },
+      {
+        title: 'Performance marketing & paid ads',
+        text: 'Paid campaigns run against a budget and a target, and optimised on the numbers.',
+        bullets: ['Meta Ads Manager and Google Ads', 'Audience targeting and budget management', 'Campaign optimisation and performance reporting'],
+      },
+      {
+        title: 'CRM, automation & lifecycle',
+        text: 'Turning leads into customers, and customers into repeat customers.',
+        bullets: ['HubSpot, Salesforce and Mailchimp', 'Lead scoring, segmentation and nurturing', 'Email automation and customer journeys'],
+      },
+      {
+        title: 'Conversion rate optimisation',
+        text: 'Getting more of the traffic you already have to act.',
+        bullets: ['Landing-page optimisation and CRO', 'Meta Pixel and Conversions API (CAPI)', 'WordPress and Webflow'],
+      },
+      {
+        title: 'Analytics & attribution',
+        text: 'Knowing which channel brought which customer, and what each one is worth.',
+        bullets: ['GA4, Google Search Console and Google Trends', 'Event setup, conversion and UTM tracking', 'Funnel analysis and marketing attribution'],
+      },
+      {
+        title: 'Community-led growth & partnerships',
+        text: 'Growth through people: ambassadors, communities, events and partners.',
+        bullets: ['Ambassador programmes with KPIs', 'Ecosystem and partner growth', 'Events, workshops and conferences'],
+      },
+    ],
+    sections: [
+      {
+        id: 'growth-work',
+        title: 'Experience',
+        intro: 'Growth roles since 2020, across technology companies, startups and Web3 ecosystems.',
+        show: 5,
+        noun: 'roles',
+        items: [
+          {
+            when: 'Apr 2025 – May 2026',
+            name: 'Alchemy',
+            role: 'Ecosystem Growth Manager',
+            link: { label: 'alchemy.com', href: 'https://www.alchemy.com' },
+            text: "Led ecosystem growth to expand Alchemy's visibility, developer engagement and adoption across African technology communities.",
+            bullets: [
+              'Developed community-led growth strategies to attract, engage and activate developers',
+              'Helped scale the developer community from the ground up to more than 170,000 members',
+              'Organised and hosted five developer workshops across three cities in two months',
+              'Built relationships with developers, ecosystem partners and local stakeholders',
+            ],
+            tags: ['Ecosystem growth', 'Community-led growth', 'Events'],
+          },
+          {
+            when: '2023 – 2024',
+            name: 'Shardeum Africa',
+            role: 'Developer Relations & Growth (KOL)',
+            text: 'Promoted the platform across African technology and developer communities, building awareness and supporting adoption.',
+            bullets: [
+              'Liaison between developers, ecosystem stakeholders and the core team',
+              'Organised developer meetups, workshops and educational programmes',
+              'Ran the Proof of Community campaign in Africa and created educational content',
+            ],
+            tags: ['Awareness', 'Adoption', 'Content'],
+          },
+          {
+            when: 'Jun – Dec 2023',
+            name: 'OORT Digital',
+            role: 'Growth Researcher & PR (Contract)',
+            text: 'Market and competitor research to find growth opportunities, plus campaigns, partnerships, PR and brand positioning.',
+            bullets: [
+              'Researched markets and competitors to inform marketing decisions',
+              'Supported digital campaigns, strategic partnerships, PR and stakeholder communications',
+              'Coordinated campaign activity and cross-functional execution',
+            ],
+            tags: ['Research', 'PR', 'Partnerships'],
+          },
+          {
+            when: 'Oct 2021 – 2024',
+            name: 'Comdex',
+            role: 'Community Growth & Customer Engagement Specialist',
+            text: 'Customer acquisition and onboarding through community and digital channels, and the feedback loop back to the product team.',
+            bullets: [
+              'Built initiatives to attract users and strengthen product awareness',
+              'Educated users on product features to drive activation',
+              'Analysed feedback and engagement to find friction points and recommend fixes',
+            ],
+            tags: ['Acquisition', 'Activation', 'Customer experience'],
+          },
+          {
+            when: 'Feb – Oct 2022',
+            name: 'AssetMantle',
+            role: 'Growth Marketer',
+            text: 'Educational and promotional content across blogs, social media, newsletters and video, and the campaigns around it.',
+            bullets: [
+              'Planned campaigns and community initiatives',
+              'Tracked campaign performance, engagement and web-traffic KPIs',
+              'Found PR, partnership and outreach opportunities',
+            ],
+            tags: ['Content marketing', 'Campaigns', 'KPIs'],
+          },
+          {
+            when: 'Feb – Oct 2022',
+            name: 'TARS Protocol',
+            role: 'Community Manager',
+            text: 'Engagement and communications across Discord, Telegram and Reddit, and an ambassador programme with defined KPIs.',
+          },
+          {
+            when: 'Feb – Sep 2022',
+            name: 'Klien Labs',
+            role: 'Growth Researcher',
+            text: 'Growth strategies for incubated projects: acquisition channels, audience research, content, SEO and LinkedIn positioning.',
+          },
+          {
+            when: 'Oct 2020 – Aug 2022',
+            name: 'Equilibrium DeFi',
+            role: 'Growth Manager',
+            text: 'Ambassador-led growth strategy to expand awareness, audience acquisition and community participation, with KPIs for every ambassador.',
+            bullets: [
+              'Set programme KPIs and tracked ambassador performance against growth goals',
+              'Researched acquisition channels and coordinated growth activities',
+              'Trained 500 certified ambassador graduates',
+              'Tested the product and fed findings back to the team',
+            ],
+            tags: ['Ambassador-led growth', 'KPIs'],
+          },
+        ],
+      },
+      {
+        id: 'growth-projects',
+        title: 'Selected growth projects',
+        show: 3,
+        noun: 'projects',
+        items: [
+          {
+            when: '2025',
+            name: "INNOVATE'25, For the Love of DeFi",
+            role: 'Conference host',
+            text: 'Hosted the 2025 edition of INNOVATE, which drew more than 5,000 attendees across three days.',
+          },
+          {
+            when: '2024',
+            name: "INNOVATE'24, For the Love of DeFi",
+            role: 'Conference host',
+            text: 'Hosted the 2024 conference, which brought together more than 1,700 attendees for technology, innovation and ecosystem engagement.',
+          },
+          {
+            when: '2025 – 2026',
+            name: 'Alchemy developer ecosystem',
+            role: 'Community & event growth',
+            text: 'Helped grow the developer community to more than 170,000 members, and delivered five workshops across three cities in two months.',
+          },
+        ],
+      },
+      {
+        id: 'growth-education',
+        title: 'Education',
+        show: 2,
+        noun: 'degrees',
+        items: [
+          { when: '2025', name: 'Rome Business School', role: 'MBA, Business Administration', text: 'Master of Business Administration.' },
+          { when: '2021', name: 'Federal University of Uyo', role: 'B.Eng., Petroleum Engineering', text: 'Bachelor of Engineering.' },
+        ],
+      },
+    ],
+    tools: {
+      'Analytics & measurement': ['GA4', 'Google Search Console', 'Google Trends', 'Conversion & UTM tracking', 'Funnel analysis', 'Attribution', 'PostHog', 'Dune Analytics'],
+      'Paid advertising': ['Meta Ads Manager', 'Google Ads', 'Twitter/X Ads'],
+      'CRM & automation': ['HubSpot', 'Salesforce', 'Mailchimp'],
+      'Conversion & web': ['Meta Pixel', 'Conversions API (CAPI)', 'WordPress', 'Webflow'],
+      'Campaign & collaboration': ['Hootsuite', 'Canva', 'Figma', 'Galxe', 'Zealy', 'Gleam'],
+    },
+  },
+  {
     id: 'product',
     photo: photos.laptopStickers,
     nav: 'Product',
@@ -133,111 +323,13 @@ export const roles: Role[] = [
     },
   },
   {
-    id: 'growth',
-    photo: photos.radio,
-    nav: 'Growth',
-    title: 'Growth Marketing',
-    summary: 'Campaigns, content and partnerships that turn curiosity into users and users into advocates.',
-    intro: [
-      "I'm a growth marketer for digital products, marketplaces and startups. I research channels, plan and run campaigns, write the content, and build the partnerships that bring in users and keep them.",
-      'Five years growing audiences in Africa and beyond: consumer products, marketplaces and early-stage startups, and in Web3, DeFi protocols and blockchain networks.',
-    ],
-    stats: [
-      { value: '5 yrs', label: 'in growth marketing' },
-      { value: '500', label: 'certified ambassadors trained (Equilibrium)' },
-      { value: '300K+', label: 'community members grown' },
-      { value: '2,000+', label: "attendees at Innovate'24" },
-    ],
-    capabilities: [
-      {
-        title: 'Growth strategy & research',
-        text: 'Finding the channels that work for a project and running experiments on them.',
-        bullets: ['Channel research', 'Growth plans for incubated projects', 'Market and competitor research'],
-      },
-      {
-        title: 'Campaign management',
-        text: 'Planning and running campaigns end to end, from quests to multi-channel launches.',
-        bullets: ['Quest campaigns on Galxe, Zealy and Gleam', 'Shardeum Proof of Community campaign', 'Multi-channel digital campaigns'],
-      },
-      {
-        title: 'Content & social',
-        text: 'Writing content that explains the product and gets shared.',
-        bullets: ['Twitter threads and educational content', 'SEO and LinkedIn optimisation', 'Social media strategy and scheduling'],
-      },
-      {
-        title: 'Ambassador programmes',
-        text: 'Turning fans into a trained, measured team that spreads the word.',
-        bullets: ['Programme KPIs and review process', 'Mentoring ambassadors', 'Training and certification'],
-      },
-      {
-        title: 'Paid & analytics',
-        text: 'Spending where the numbers say to, and reporting on return.',
-        bullets: ['Twitter and Facebook Ads', 'On-chain analytics with Dune and Nansen', 'ROI reporting'],
-      },
-      {
-        title: 'Partnerships & BD',
-        text: 'Finding partners that extend reach and keeping those relationships healthy.',
-        bullets: ['Strategic partnerships', 'Client relationships', 'Co-marketing'],
-      },
-    ],
-    sections: [
-      {
-        id: 'growth-work',
-        title: 'Selected work',
-        intro: 'Roles across digital products, startups and Web3 projects, from infrastructure to DeFi.',
-        show: 5,
-        noun: 'roles',
-        items: [
-          {
-            when: 'Jun – Dec 2023',
-            name: 'OORT Digital',
-            role: 'Business Developer & Campaign Manager',
-            text: 'Built partnerships to extend market reach, and ran and optimised multi-channel digital campaigns.',
-            bullets: ['Developed strategic partnerships that grew market reach', 'Managed digital campaigns for brand visibility and engagement', 'Ran market research that fed business strategy'],
-          },
-          {
-            when: 'Feb – Sep 2022',
-            name: 'Klien Labs',
-            role: 'Growth Researcher',
-            text: 'Planned and ran growth for Web3 projects incubated by Klien Labs.',
-            bullets: ['Researched channels and ran growth activities on them', 'Created social content that grew the projects', 'Worked with the marketing head on social strategy, SEO and LinkedIn optimisation'],
-          },
-          {
-            when: 'Oct 2020 – Aug 2022',
-            name: 'Equilibrium DeFi',
-            role: 'Ambassador Lead & Mentor',
-            text: "Designed and scaled the ambassador programme's KPIs and trained 500 certified graduates.",
-            bullets: ['Set the KPIs and reviewed ambassador submissions against them', 'Planned how product news reached the community', 'Took part in product testing'],
-          },
-          {
-            when: 'Africa',
-            name: 'Shardeum Proof of Community',
-            role: 'Campaign',
-            text: "Ran Shardeum's Proof of Community campaign in Africa alongside developer workshops and meetups.",
-          },
-          {
-            when: 'Feb – Oct 2022',
-            name: 'Coinsher',
-            role: 'Social Media Marketer',
-            text: 'Social media strategy, daily content, SEO and web traffic tracking, and promotions and competitions to build awareness.',
-          },
-        ],
-      },
-    ],
-    tools: {
-      'Growth & design': ['Hootsuite', 'Canva', 'Figma', 'Photoshop', 'WordPress', 'Twitter Ads', 'Facebook Ads'],
-      'Web3 campaigns': ['Galxe', 'Zealy', 'Gleam', 'QuestN', 'Guild.xyz', 'Mirror.xyz', 'Paragraph.xyz'],
-      'Analytics': ['Dune Analytics', 'Nansen', 'Flipside Crypto', 'Etherscan', 'DeBank', 'PostHog'],
-    },
-  },
-  {
     id: 'community',
     photo: photos.innovatePodium,
     nav: 'Community',
     title: 'Community Management',
     summary: 'Communities that stick around and advocate, online and in person across Africa.',
     intro: [
-      "I don't just build communities; I architect ecosystems that scale. For five years I've turned early adopters into advocates for tech products, startups and learning programmes, and for Web3 projects such as DeFi protocols, blockchains and wallets.",
+      "I don't just build communities; I architect ecosystems that scale. For six years I've turned early adopters into advocates for tech products, startups and learning programmes, and for Web3 projects such as DeFi protocols, blockchains and wallets.",
       'I run communities online and in person across Nigeria and Ghana, from tech education and career events to wallet onboarding that guides first-time users through setup, custody and security.',
     ],
     stats: [
@@ -275,7 +367,7 @@ export const roles: Role[] = [
         show: 6,
         noun: 'entries',
         items: [
-          { when: '2024 – 2025', name: "FTLD Innovate'24 & Innovate'25", role: 'Host', text: 'Hosted the Innovate conference two years running. The 2024 edition drew more than 2,000 attendees.' },
+          { when: '2024 – 2025', name: "FTLD Innovate'24 & Innovate'25", role: 'Host', text: "Hosted the Innovate conference two years running. Innovate'24 drew more than 1,700 attendees, and Innovate'25 more than 5,000 across three days." },
           { when: 'Nigeria & Ghana', name: 'Tangem & OneKey wallet tours', role: 'Lead', text: 'Multi-city tours teaching first-time users wallet setup, self-custody and security in person.' },
           { when: 'FTLD', name: 'Lisk × FTLD Smart Contract Development Cohort', role: 'Organiser', text: 'Developer training cohort run with Lisk for builders in the FTLD community.' },
           { when: '2022 – now', name: 'FTLD (For the Love of DeFi)', role: 'Community builder', text: 'Grew the community to 1,300+ Web3 builders through 57 Tea Parties and 37 Trek events, and launched the FZA cohort with 150 certified graduates.' },
@@ -291,8 +383,8 @@ export const roles: Role[] = [
         items: [
           { when: 'Feb – Oct 2022', name: 'TARS Protocol', role: 'Community Manager', text: 'Ran Discord, Telegram and Reddit, launched the ambassador programme with KPIs, and ran Telegram quiz competitions.' },
           { when: 'Feb – Oct 2022', name: 'AssetMantle', role: 'Community Moderator', text: 'Community content, newsletters and initiatives, KPI tracking for social campaigns, and feedback to the core team.' },
-          { when: 'Oct 2021 – 2022', name: 'Comdex', role: 'Community Moderator', text: 'Supported members across channels and worked with the community lead on growth.' },
-          { when: 'Oct 2020 – Aug 2022', name: 'Equilibrium DeFi', role: 'Ambassador Lead & Mentor', text: 'Ran the ambassador programme and mentored its members.' },
+          { when: 'Oct 2021 – 2024', name: 'Comdex', role: 'Community Growth & Customer Engagement Specialist', text: 'Onboarded users through community and digital channels, answered their questions, and fed recurring feedback to the product team.' },
+          { when: 'Oct 2020 – Aug 2022', name: 'Equilibrium DeFi', role: 'Growth Manager', text: 'Ran the ambassador programme, set its KPIs and mentored its members.' },
         ],
       },
     ],
@@ -366,11 +458,11 @@ export const roles: Role[] = [
             bullets: ['Designed the curriculum and managed the cohorts', 'Tracked on-chain outcomes', 'Ran the Lisk × FTLD Smart Contract Development Cohort'],
           },
           {
-            when: 'Remote · Africa',
+            when: 'Apr 2025 – May 2026',
             name: 'Alchemy',
-            role: 'Regional Ambassador Lead',
+            role: 'Ecosystem Growth Manager',
             link: { label: 'alchemy.com', href: 'https://www.alchemy.com' },
-            text: "Ran multi-region activations and IRL events, onboarded new developers to Alchemy's platform, and built ambassador pipelines across African markets.",
+            text: 'Grew developer engagement and adoption across African technology communities: a developer community of more than 170,000 members, and five workshops across three cities in two months.',
           },
           {
             when: '',

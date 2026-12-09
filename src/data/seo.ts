@@ -15,7 +15,7 @@ export const pages: PageMeta[] = [
     path: '/',
     title: `${name} | Product Manager, Growth Marketer & Developer`,
     description:
-      'Godswill Akpan: product manager, growth marketer, community manager, developer advocate and React/Next.js frontend developer in Nigeria, skilled in Web3.',
+      'Godswill Akpan: growth marketer with 6+ years in growth strategy, performance marketing and GTM, plus product, community and React/Next.js development.',
   },
   {
     id: 'product',
@@ -27,9 +27,9 @@ export const pages: PageMeta[] = [
   {
     id: 'growth',
     path: '/growth/',
-    title: `Growth Marketer Portfolio | ${name}`,
+    title: `Growth Marketing Specialist Portfolio | ${name}`,
     description:
-      'Growth marketing for digital products, marketplaces and startups: research, campaigns, content, ambassador programmes and partnerships. 300K+ members grown.',
+      '6+ years in growth marketing: GTM strategy, performance marketing, paid ads, CRM and automation, CRO and analytics. Alchemy, Shardeum, OORT Digital, Comdex.',
   },
   {
     id: 'community',
@@ -64,7 +64,7 @@ export const pages: PageMeta[] = [
     path: '/memories/',
     title: `Speaking Engagements | ${name}`,
     description:
-      "Keynotes, workshops, meetups, radio and podcasts by Godswill Akpan: Growth Masterclass Uyo, Innovate'24, Arbitrum at Uniuyo, Alchemy and Shardeum sessions.",
+      "Keynotes, workshops, meetups, radio and podcasts by Godswill Akpan, host of Innovate'24 and '25: Growth Masterclass Uyo, Alchemy, Arbitrum and Shardeum.",
   },
   {
     id: 'book',
@@ -115,12 +115,20 @@ export function personJsonLd() {
         url: `${SITE_URL}/`,
         image: `${SITE_URL}${OG_IMAGE}`,
         email: `mailto:${profile.email}`,
-        jobTitle: ['Product Manager', 'Growth Marketer', 'Community Manager', 'Developer Advocate', 'Frontend Developer'],
+        jobTitle: ['Growth Marketing Specialist', 'Product Manager', 'Community Manager', 'Developer Advocate', 'Frontend Developer'],
         worksFor: { '@type': 'Organization', name: 'Mypluggg', url: 'https://mypluggg.xyz' },
         address: { '@type': 'PostalAddress', addressCountry: 'NG' },
+        alumniOf: [
+          { '@type': 'CollegeOrUniversity', name: 'Rome Business School' },
+          { '@type': 'CollegeOrUniversity', name: 'Federal University of Uyo' },
+        ],
         knowsAbout: [
           'Product management',
           'Growth marketing',
+          'Performance marketing',
+          'Go-to-market strategy',
+          'Conversion rate optimisation',
+          'Marketing analytics',
           'Community management',
           'Developer relations',
           'Frontend development',

@@ -15,6 +15,6 @@ export const photos = {
   innovatePodium: { src: innovatePodium, alt: "Godswill on stage at Innovate'24", caption: "Hosting Innovate'24" },
   innovateSpeaking: { src: innovateSpeaking, alt: "Godswill speaking to the audience at Innovate'24", caption: "Speaking at Innovate'24" },
   laptopStickers: { src: laptopStickers, alt: 'Godswill working on a laptop covered in Web3 community stickers', caption: 'Planning the next release' },
-  radio: { src: radio, alt: 'Godswill speaking on a radio show in a studio', caption: 'On air, talking Web3' },
+  radio: { src: radio, alt: 'Godswill speaking on a radio show in a studio', caption: 'On air on XL 106.9 FM' },
   stageAudience: { src: stageAudience, alt: 'Godswill addressing a full hall from the stage', caption: 'Growth Masterclass, Uyo' },
 } satisfies Record<string, Photo>
