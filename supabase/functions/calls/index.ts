@@ -1,11 +1,13 @@
 // Booking for geeakpan.co/book. GET lists open times; POST books or cancels one.
 // Emails go out once RESEND_API_KEY is set as a function secret. The video room is call_settings.meet_link.
 import { createClient } from 'jsr:@supabase/supabase-js@2'
+import { plain, render, type Mail } from './email.ts'
 
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
 const OWNER = 'godswillakp18@gmail.com'
 const SITE = 'https://geeakpan.co'
 const MINUTES = 30
+const HOME = 'Africa/Lagos'
 const FROM = 'Godswill Akpan <calls@geeakpan.co>'
 
 type Call = { id: string; start_at: string; name: string; email: string; note: string; services: string[]; time_zone: string; status: string }
@@ -18,7 +20,6 @@ const headers = {
 }
 const reply = (body: unknown, status = 200) => Response.json(body, { status, headers })
 const text = (v: unknown, max: number) => (typeof v === 'string' ? v.replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, max) : '')
-const html = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
 const refOf = (id: string) => id.slice(0, 6).toUpperCase()
 
 function zone(tz: string) {
@@ -26,11 +27,16 @@ function zone(tz: string) {
     new Intl.DateTimeFormat('en', { timeZone: tz })
     return tz
   } catch {
-    return 'Africa/Lagos'
+    return HOME
   }
 }
-const when = (iso: string, tz: string) =>
-  new Intl.DateTimeFormat('en-GB', { timeZone: tz, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' }).format(new Date(iso))
+const dayOf = (iso: string, timeZone: string) => new Intl.DateTimeFormat('en-GB', { timeZone, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso))
+function timeOf(iso: string, timeZone: string) {
+  const t = (d: Date) => new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit' }).format(d)
+  const start = new Date(iso)
+  const name = new Intl.DateTimeFormat('en-GB', { timeZone, timeZoneName: 'short' }).formatToParts(start).find((p) => p.type === 'timeZoneName')?.value
+  return `${t(start)} to ${t(new Date(start.getTime() + MINUTES * 60000))} (${name})`
+}
 
 /** Calendar invite, so the call lands in both calendars (or leaves them when it is cancelled). */
 function invite(c: Call, cancelled: boolean, meet: string | null) {
@@ -56,33 +62,25 @@ async function send(c: Call, cancelled = false): Promise<boolean> {
   if (!key) return false
   const { data: settings } = await db.from('call_settings').select('meet_link').maybeSingle<{ meet_link: string | null }>()
   const meet = settings?.meet_link ?? null
-  const list = c.services.length ? c.services.join(', ') : 'Open topic'
   const ics = btoa(String.fromCharCode(...new TextEncoder().encode(invite(c, cancelled, meet))))
   const attachments = [{ filename: 'call.ics', content: ics, content_type: `text/calendar; method=${cancelled ? 'CANCEL' : 'REQUEST'}` }]
-  const page = (lines: string[]) => `<div style="font:16px/1.6 system-ui,sans-serif;color:#141414;max-width:520px">${lines.map((l) => `<p>${l}</p>`).join('')}</div>`
   const link = `${SITE}/book/?cancel=${c.id}`
-  const guest = cancelled
-    ? [`Hi ${html(c.name)},`, `Your call on ${when(c.start_at, c.time_zone)} is cancelled.`, `You can book another time at <a href="${SITE}/book/">geeakpan.co/book</a>.`]
-    : [
-        `Hi ${html(c.name)},`,
-        `Your call with me is booked for <b>${when(c.start_at, c.time_zone)}</b>. It is ${MINUTES} minutes long.`,
-        `We'll talk about: ${html(list)}.`,
-        meet ? `Join here: <a href="${html(meet)}">${html(meet)}</a>` : "I'll reply with the meeting link before the call.",
-        `Can't make it? <a href="${link}">Cancel this call</a>.`,
-        'Godswill Akpan',
-      ]
-  const mine = [
-    `<b>${html(c.name)}</b> (${html(c.email)}) ${cancelled ? 'cancelled their call' : 'booked a call'}.`,
-    when(c.start_at, 'Africa/Lagos'),
-    `Services: ${html(list)}`,
-    ...(c.note ? [`Note: ${html(c.note)}`] : []),
-    ...(cancelled ? [] : [...(meet ? [`Join: <a href="${html(meet)}">${html(meet)}</a>`] : []), `<a href="${link}">Cancel this call</a>`]),
-  ]
-  const mail = (to: string, reply_to: string, subject: string, body: string[]) =>
+  const ref = refOf(c.id)
+  const first = c.name.split(' ')[0]
+  const join = meet ? { label: 'Join the call', href: meet } : undefined
+  const cancel = { text: "Can't make it?", label: 'Cancel this call', href: link }
+  const base = { services: c.services, cancelled }
+  const guest: Mail = { ...base, day: dayOf(c.start_at, c.time_zone), time: timeOf(c.start_at, c.time_zone), ...(cancelled
+    ? { heading: 'Call cancelled', intro: `Hi ${first}, our call is cancelled. You can pick another time whenever you like.`, rows: [['Booking', ref]], button: { label: 'Book another call', href: `${SITE}/book/` } }
+    : { heading: "You're booked", intro: `Hi ${first}, thanks for booking. Here are the details of our call.`, rows: [['Booking', ref], ['Length', `${MINUTES} minutes`], ...(meet ? [['Where', 'Google Meet'] as [string, string]] : [])], button: join, small: cancel, signoff: `${meet ? '' : "I'll send the meeting link before the call. "}Reply to this email if you need anything before the call.` }) }
+  const mine: Mail = { ...base, day: dayOf(c.start_at, HOME), time: timeOf(c.start_at, HOME), rows: [['Name', c.name], ['Email', c.email], ['Booking', ref]], note: c.note, signoff: `Reply to this email to write to ${c.name}.`, ...(cancelled
+    ? { heading: 'Call cancelled', intro: `Your call with ${c.name} is cancelled. That time is open again.` }
+    : { heading: 'New call', intro: `${c.name} booked a call with you.`, button: join, small: cancel }) }
+  const mail = (to: string, reply_to: string, subject: string, body: Mail) =>
     fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: FROM, to, reply_to, subject, html: page(body), attachments }),
+      body: JSON.stringify({ from: FROM, to, reply_to, subject, html: render(body), text: plain(body), attachments }),
     }).then(async (r) => {
       if (!r.ok) console.error('email failed', r.status, await r.text())
       return r.ok

@@ -43,6 +43,7 @@ src/
 - **Change the hours:** edit `call_slots()` in Supabase, and `booking.hours` in `content.ts`.
 - **Block time off:** add a row to `call_blocks` (start and end). Those times disappear from the page.
 - **Emails:** sent from `calls@geeakpan.co` with Resend. The key is the `RESEND_API_KEY` secret of the `calls` function. Without it bookings are saved but nobody is emailed.
+- **Change how the emails look:** `supabase/functions/calls/email.ts`. The wording is in `send()` in `index.ts` beside it. Deploy the function again after a change.
 - **Video room:** `meet_link` in the `call_settings` table.
 
 ## Common changes
