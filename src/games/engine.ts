@@ -1,5 +1,5 @@
 /*
- * A small 2D canvas engine shared by the four games. The world is always 100 units wide; its height follows the shape of
+ * A small 2D canvas engine shared by the canvas games. The world is always 100 units wide; its height follows the shape of
  * the screen. `u` is a size unit that keeps things a sensible size on wide laptops and tall phones alike.
  */
 export type P = { x: number; y: number }
@@ -13,6 +13,8 @@ export type Api = {
   /** Converts screen pixels to world units, for text. */
   px: (n: number) => number
   score: () => number
+  /** Sets the score to begin with. */
+  start: (n: number) => void
   add: (points: number, x: number, y: number, label?: string) => void
   say: (text: string, x: number, y: number) => void
   burst: (x: number, y: number, colour: string, n?: number) => void
@@ -26,7 +28,7 @@ export type Game = {
   move?: (p: Pointer) => void
   up?: (p: Pointer) => void
   leave?: () => void
-  key?: (key: string) => boolean
+  key?: (key: string, repeat: boolean) => boolean
   hideCursor?: boolean
 }
 export type Make = (a: Api) => Game
@@ -70,6 +72,10 @@ export function mountGame(canvas: HTMLCanvasElement, make: Make, hud: { score: (
     W: 100, H: 60, u: 1,
     px: (n) => n / s,
     score: () => score,
+    start: (n) => {
+      score = n
+      hud.score(n)
+    },
     add: (points, x, y, label) => {
       score = Math.max(0, score + points)
       hud.score(score)
@@ -137,7 +143,7 @@ export function mountGame(canvas: HTMLCanvasElement, make: Make, hud: { score: (
   }, on)
   canvas.addEventListener('pointerleave', () => held === -1 && game.leave?.(), on)
   canvas.addEventListener('keydown', (e) => {
-    if (!over && !e.metaKey && !e.ctrlKey && !e.altKey && game.key?.(e.key)) e.preventDefault()
+    if (!over && !e.metaKey && !e.ctrlKey && !e.altKey && game.key?.(e.key, e.repeat)) e.preventDefault()
   }, on)
 
   const frame = (now: number) => {
@@ -181,65 +187,4 @@ export function mountGame(canvas: HTMLCanvasElement, make: Make, hud: { score: (
     ro.disconnect()
     cancelAnimationFrame(raf)
   }
-}
-
-/** Pull back and let go: used by the bow and the basketball. */
-export function sling(a: Api, o: { angle: number; ready: () => boolean; fire: (angle: number, power: number) => void }) {
-  let start: P | null = null
-  let keys = false
-  const st = { angle: o.angle, power: 0, active: () => o.ready() && (keys || (start !== null && st.power > 0.1)) }
-  const loose = () => {
-    if (o.ready() && st.power > 0.12) o.fire(st.angle, st.power)
-  }
-  return Object.assign(st, {
-    down: (p: Pointer) => {
-      keys = false
-      st.power = 0
-      start = p
-    },
-    move: (p: Pointer) => {
-      if (!start) return
-      const dx = start.x - p.x
-      const dy = start.y - p.y
-      st.power = Math.min(1, Math.hypot(dx, dy) / (30 * a.u))
-      if (st.power > 0.05) st.angle = Math.atan2(dy, dx)
-    },
-    up: () => {
-      if (start) loose()
-      start = null
-      st.power = 0
-    },
-    leave: () => {
-      start = null
-      if (!keys) st.power = 0
-    },
-    key: (k: string) => {
-      const step: Record<string, [number, number]> = { ArrowUp: [-0.035, 0], ArrowDown: [0.035, 0], ArrowRight: [0, 0.03], ArrowLeft: [0, -0.03] }
-      if (!keys && (step[k] || k === ' ' || k === 'Enter')) {
-        keys = true
-        if (!st.power) st.power = 0.65
-        if (!step[k]) return true
-      }
-      if (step[k]) {
-        st.angle = clamp(st.angle + step[k][0], -1.5, 0.6)
-        st.power = clamp(st.power + step[k][1], 0.2, 1)
-        return true
-      }
-      if (k === ' ' || k === 'Enter') {
-        loose()
-        return true
-      }
-      return false
-    },
-  })
-}
-
-/** Dots showing the first part of the flight. */
-export function preview(c: Ctx, from: P, angle: number, v: number, g: number, time: number, r: number) {
-  for (let i = 1; i <= 9; i++) {
-    const t = (i / 9) * time
-    c.globalAlpha = 1 - i / 12
-    disc(c, from.x + Math.cos(angle) * v * t, from.y + Math.sin(angle) * v * t + (g * t * t) / 2, r * (1 - i / 18), INK)
-  }
-  c.globalAlpha = 1
 }

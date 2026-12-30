@@ -4,5 +4,16 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "rewrites": [
+    {
+      "source": "/s/:game/:score/",
+      "destination": "/api/share/?game=:game&score=:score"
+    }
+  ],
+  "functions": {
+    "api/score.ts": {
+      "includeFiles": "api/_assets/**"
+    }
+  }
 }

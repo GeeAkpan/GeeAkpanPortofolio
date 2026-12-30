@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { profile } from '../data/content'
-import { bookCall, CallError, takeSlots, type Booking } from '../data/calls'
+import { bookCall, takeSlots, type Booking } from '../data/calls'
+import { ServerError } from '../data/server'
 import type { Service } from '../data/services'
 
 const dayKey = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`
@@ -83,7 +84,7 @@ export function Schedule({ items, onBooked }: { items: Service[]; onBooked: (b: 
     try {
       onBooked(await bookCall({ start: time.toISOString(), ...form, services: items.map((s) => s.name), timeZone: zone }))
     } catch (err) {
-      const code = err instanceof CallError ? err.message : ''
+      const code = err instanceof ServerError ? err.message : ''
       setError(problems[code] ?? 'That did not go through. Please try again.')
       if (code === 'taken') {
         setTime(null)
