@@ -6,7 +6,7 @@ import { EASE, still } from './motion'
 type Day = [string, number, number]
 type Calendar = { total: number; days: Day[]; at: string }
 
-const SOURCE = '/api/github'
+const SOURCE = '/api/github/'
 const EVERY = 5 * 60 * 1000
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const month = (d: string) => MONTHS[Number(d.slice(5, 7)) - 1]
