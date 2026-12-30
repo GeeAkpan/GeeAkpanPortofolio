@@ -33,9 +33,7 @@ export type Section = {
 export const profile = {
   first: 'Godswill',
   last: 'Akpan',
-  headline:
-    'Product manager, growth marketer, community builder and developer advocate who also writes the code. For more than six years I have grown and built digital products: growth strategy, customer acquisition and go-to-market for technology companies and startups, ecosystem growth for platforms such as Alchemy, and marketplaces and hiring platforms I built myself. I build with React, Next.js and TypeScript, and write Solidity smart contracts.',
-  availability: 'Open to growth marketing, product, community and engineering roles · remote or Nigeria',
+  availability: 'Open to growth marketing, product, community and engineering roles, remote or in Nigeria.',
   email: 'godswillakp18@gmail.com',
   /** Cal.com event page. Set its availability on Cal.com to Mon-Sat, 9am-5pm (Africa/Lagos), 30-minute slots. */
   booking: {
@@ -49,12 +47,6 @@ export const profile = {
     { label: 'Medium', href: 'https://medium.com/@geeakpan' },
     { label: 'Substack', href: 'https://geeakpan.substack.com' },
     { label: 'Linktree', href: 'https://linktr.ee/geeakpan' },
-  ],
-  facts: [
-    { value: '6+ yrs', label: 'in growth and product, since 2020' },
-    { value: '300K+', label: 'community members grown' },
-    { value: '170K+', label: 'developer community members (Alchemy)' },
-    { value: '40+', label: 'projects shipped since 2022' },
   ],
 }
 

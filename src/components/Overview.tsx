@@ -1,64 +1,26 @@
-import { href } from '../data/seo'
-import { profile } from '../data/content'
-import { roles } from '../data/roles'
-import { photos } from '../data/photos'
-import { Contact } from './Contact'
-import { PhotoFigure } from './PhotoFigure'
-import { Stats } from './Stats'
-import { Books } from './Books'
-import { MemoriesTeaser } from './Memories'
-import { LatestWriting } from './Writing'
+import { useEffect, useRef } from 'react'
+import { mountRise } from '../home/motion'
+import { Hero } from '../home/Hero'
+import { RoleCards } from '../home/RoleCards'
+import { Tools } from '../home/Tools'
+import { GitHub } from '../home/GitHub'
+import { MemoryStack } from '../home/MemoryStack'
+import { Latest } from '../home/Latest'
+import { Shelf } from '../home/Shelf'
 
+/** The home page. Each part is one file in src/home. */
 export function Overview() {
+  const root = useRef<HTMLDivElement>(null)
+  useEffect(() => mountRise(root.current!), [])
   return (
-    <>
-      <div className="hero">
-        <h1>
-          {profile.first} <span>{profile.last}</span>
-        </h1>
-        <div className="hero__grid">
-          <div>
-            <p>{profile.headline}</p>
-            <div className="avail">
-              <i aria-hidden="true" />
-              {profile.availability}
-            </div>
-            <Contact />
-          </div>
-          <PhotoFigure photo={photos.deskSmile} eager />
-        </div>
-        <Stats stats={profile.facts} />
-      </div>
-
-      <div className="strip" aria-label="Photos">
-        {[photos.innovateSpeaking, photos.stageAudience, photos.radio].map((p) => (
-          <PhotoFigure key={p.src} photo={p} />
-        ))}
-      </div>
-
-      <section id="roles">
-        <div className="sec-head">
-          <h2>What I do</h2>
-          <small>{roles.length} roles · pick one</small>
-        </div>
-        <div className="role-grid">
-          {roles.map((r, i) => (
-            <a key={r.id} className="role-card" href={href(r.id)}>
-              <span className="role-card__n">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{r.title}</h3>
-              <p>{r.summary}</p>
-              <span className="role-card__stat">
-                <b>{r.stats[0].value}</b> {r.stats[0].label}
-              </span>
-              <span className="role-card__go">View portfolio →</span>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <MemoriesTeaser />
-      <LatestWriting />
-      <Books limit={4} />
-    </>
+    <div ref={root}>
+      <Hero />
+      <RoleCards />
+      <Tools />
+      <GitHub />
+      <MemoryStack />
+      <Latest />
+      <Shelf />
+    </div>
   )
 }

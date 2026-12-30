@@ -16,18 +16,22 @@ Deploy `dist/` anywhere. On Vercel: import the repo, framework preset **Vite**, 
 ## Where things live
 
 ```
+api/github.ts              ← Vercel function: live GitHub contribution graph, cached for 5 minutes
 src/
   data/content.ts          ← profile, engineering sections, stack
   data/roles.ts            ← the five role pages (Product, Growth, Community, DevRel, Engineering)
-  assets/logos/            ← official Lisk, Avalanche, Sonic, Alchemy logos
+  data/home.ts             ← home page: ring cards, headline number per role, tool folders
+  data/github-snapshot.json ← shown until the live graph loads, or if it can't
+  home/                    ← home page sections (.tsx) and their motion (.ts): 3D ring, tool folders
   components/
-    Header.tsx             ← role nav + dark/light toggle
-    Overview.tsx           ← home page: intro + a card per role
-    RolePage.tsx           ← one role: intro, stats, logos, skills, work, quotes, tools
+    Header.tsx, Footer.tsx ← nav + dark/light toggle; full-screen footer
+    Overview.tsx           ← home page: puts the sections in order
+    RolePage.tsx           ← one role: colour panel, stats, logos, skills, work, quotes, tools
     EntrySection.tsx       ← one section: counter, "Show all", tag filter
-    Stack.tsx              ← grouped skills
+  hooks/useRoute.ts        ← page changes and the card-to-page transition
   hooks/useTheme.ts        ← theme state, saved to localStorage
-  index.css                ← tokens (:root) + all styles
+  index.css                ← tokens (:root) + inner pages
+  home.css                 ← header, footer, home page
 ```
 
 ## Common changes
@@ -44,9 +48,8 @@ src/
 - Contact form posting to a Vercel function or Formspree
 - Screenshots per project (put images in `public/` and add an `image` field)
 - Blog/articles section pulled from Markdown files
-- GitHub activity from the GitHub API
 - Wallet connect demo (wagmi + RainbowKit) to show Web3 frontend skills live
 
 ## Pages
 
-Each role has its own address: `#product`, `#growth`, `#community`, `#devrel`, `#engineering`. Send recruiters the one that matches the job.
+Each role has its own address: `/product/`, `/growth/`, `/community/`, `/devrel/`, `/engineering/` (old `#product` links still work). Send recruiters the one that matches the job.

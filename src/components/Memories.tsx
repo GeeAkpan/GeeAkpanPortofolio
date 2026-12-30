@@ -1,4 +1,3 @@
-import { href } from '../data/seo'
 import { useEffect, useState } from 'react'
 import { memories, type Memory } from '../data/memories'
 import { Contact } from './Contact'
@@ -94,22 +93,6 @@ export function MemoryGrid({ limit }: { limit?: number }) {
       </div>
       {open && <Lightbox open={open} onClose={() => setOpen(null)} onMove={move} />}
     </>
-  )
-}
-
-/** Short block for the home page */
-export function MemoriesTeaser() {
-  return (
-    <section id="memories-teaser">
-      <div className="sec-head">
-        <h2>Memories</h2>
-        <small>
-          <a href={href('memories')}>All {memories.length} events →</a>
-        </small>
-      </div>
-      <p className="intro">Stages, studios and classrooms where I've spoken.</p>
-      <MemoryGrid limit={3} />
-    </section>
   )
 }
 
