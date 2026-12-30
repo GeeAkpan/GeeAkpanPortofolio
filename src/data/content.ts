@@ -35,9 +35,8 @@ export const profile = {
   last: 'Akpan',
   availability: 'Open to growth marketing, product, community and engineering roles, remote or in Nigeria.',
   email: 'godswillakp18@gmail.com',
-  /** Cal.com event page. Set its availability on Cal.com to Mon-Sat, 9am-5pm (Africa/Lagos), 30-minute slots. */
+  /** Shown on the Book page. The real hours live in the call_slots() function in Supabase. */
   booking: {
-    url: 'https://cal.com/geeakpan/consultation',
     hours: 'Monday to Saturday, 9am to 5pm (WAT)',
     length: '30 minutes',
   },

@@ -17,7 +17,9 @@ Deploy `dist/` anywhere. On Vercel: import the repo, framework preset **Vite**, 
 
 ```
 api/github.ts              ← Vercel function: live GitHub contribution graph, cached for 5 minutes
+supabase/                  ← call booking: the database tables and the `calls` function
 src/
+  data/services.ts         ← services people can add on the Book page
   data/content.ts          ← profile, engineering sections, stack
   data/roles.ts            ← the five role pages (Product, Growth, Community, DevRel, Engineering)
   data/home.ts             ← home page: ring cards, headline number per role, tool folders
@@ -33,6 +35,14 @@ src/
   index.css                ← tokens (:root) + inner pages
   home.css                 ← header, footer, home page
 ```
+
+## Call booking
+
+`/book/` is our own booking system: services go in a cart, the visitor picks a time, and a receipt prints. Bookings live in the `calls` table of the `geeakpan-co` Supabase project.
+
+- **Change the hours:** edit `call_slots()` in Supabase, and `booking.hours` in `content.ts`.
+- **Block time off:** add a row to `call_blocks` (start and end). Those times disappear from the page.
+- **Emails:** set `RESEND_API_KEY`, `CALLS_FROM` and `MEET_LINK` as secrets for the `calls` function. Without them bookings are saved but nobody is emailed.
 
 ## Common changes
 
