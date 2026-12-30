@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { profile } from '../data/content'
 import { services, type Service } from '../data/services'
-import type { Booking } from '../data/calls'
+import { warmSlots, type Booking } from '../data/calls'
 import { EASE, still } from '../home/motion'
 import { CancelCall } from './CancelCall'
 import { Receipt } from './Receipt'
@@ -22,6 +22,7 @@ export function BookPage() {
 
   useEffect(() => {
     // Read after the first render: the prerendered HTML has no query string.
+    warmSlots()
     setCancel(new URLSearchParams(window.location.search).get('cancel') ?? '')
   }, [])
 

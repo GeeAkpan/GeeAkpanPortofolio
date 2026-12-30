@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { profile } from '../data/content'
-import { bookCall, CallError, getSlots, type Booking } from '../data/calls'
+import { bookCall, CallError, takeSlots, type Booking } from '../data/calls'
 import type { Service } from '../data/services'
 
 const dayKey = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`
@@ -26,7 +26,7 @@ export function Schedule({ items, onBooked }: { items: Service[]; onBooked: (b: 
 
   const load = useCallback(
     () =>
-      getSlots().then(
+      takeSlots().then(
         (s) => {
           setSlots(s)
           setFailed(false)
