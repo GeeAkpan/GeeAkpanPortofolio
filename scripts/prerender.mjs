@@ -13,7 +13,7 @@ const today = new Date().toISOString().slice(0, 10)
 
 // Asset paths are relative to the page's folder: "./assets/x" at the root, "../assets/x" one level down.
 const fixPaths = (html, prefix) =>
-  html.replaceAll('="/assets/', `="${prefix}assets/`).replace(/="\.\/(assets\/|favicon\.svg|apple-touch-icon\.png)/g, `="${prefix}$1`)
+  html.replaceAll('="/assets/', `="${prefix}assets/`).replace(/="\.\/(assets\/|favicon\.ico|ga-logo)/g, `="${prefix}$1`)
 
 for (const page of pages) {
   const prefix = page.path === '/' ? './' : '../'

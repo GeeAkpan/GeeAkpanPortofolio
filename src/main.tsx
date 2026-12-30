@@ -12,8 +12,7 @@ const app = (
 )
 
 // Pin the icon's address, so it survives moving between pages.
-const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]')
-if (icon) icon.setAttribute('href', icon.href)
+document.querySelectorAll<HTMLLinkElement>('link[rel="icon"]').forEach((icon) => icon.setAttribute('href', icon.href))
 
 // Built pages already hold their HTML (scripts/prerender.mjs), so React takes it over. `npm run dev` starts empty.
 // Old links like /#product open a different page from the HTML that was served, so those render from scratch.
