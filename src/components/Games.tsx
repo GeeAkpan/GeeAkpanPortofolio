@@ -1,9 +1,12 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { gameArt } from '../data/gameArt'
 import { games, type GameId, type GameInfo } from '../data/games'
 import { startRound, type Row } from '../data/scores'
 import { Leaderboard, SaveScore } from './Leaderboard'
+import { Match } from './play/Match'
 import { ShareScore } from './ShareScore'
+
+const Scramble = lazy(() => import('./play/Scramble'))
 
 const KEY = 'best-scores'
 type Best = Partial<Record<GameId, number>>
@@ -42,12 +45,18 @@ function Stage({ game, best, beat, onScore, onBack }: { game: GameInfo; best: nu
   useEffect(() => {
     let stop = () => {}
     let gone = false
+    const id = game.id
+    if (id === 'scramble') {
+      ticket.current = startRound(id)
+      ticket.current.catch(() => {})
+      return
+    }
     import('../games').then(
       ({ mountGame, play }) => {
-        if (gone) return
+        if (gone || !(id in play)) return
         ticket.current = startRound(game.id)
         ticket.current.catch(() => {})
-        stop = mountGame(canvas.current!, play[game.id], { score: setScore, left: setLeft, end: (n) => finish.current(n) })
+        stop = mountGame(canvas.current!, play[id as keyof typeof play], { score: setScore, left: setLeft, end: (n) => finish.current(n) })
         canvas.current!.focus({ preventScroll: true })
       },
       () => setFailed(true),
@@ -84,7 +93,13 @@ function Stage({ game, best, beat, onScore, onBack }: { game: GameInfo; best: nu
         </p>
       </div>
       <div className="gs__box">
-        <canvas key={round} ref={canvas} tabIndex={0} aria-label={`${game.name} game. ${game.how} ${game.keys}`} />
+        {game.id === 'scramble' ? (
+          <Suspense fallback={null}>
+            <Scramble key={round} over={!!end} score={setScore} left={setLeft} end={(n) => finish.current(n)} />
+          </Suspense>
+        ) : (
+          <canvas key={round} ref={canvas} tabIndex={0} aria-label={`${game.name} game. ${game.how} ${game.keys}`} />
+        )}
         {failed && <p className="gs__fail">The game could not load. Check your connection and refresh the page.</p>}
         {end && (
           <div className="gs__end">
@@ -102,7 +117,7 @@ function Stage({ game, best, beat, onScore, onBack }: { game: GameInfo; best: nu
           </div>
         )}
       </div>
-      {sharing && end && <ShareScore game={game} score={end.score} onClose={() => setSharing(false)} />}
+      {sharing && end && <ShareScore game={game} code={String(end.score)} onClose={() => setSharing(false)} />}
       <p className="gs__how">
         {beat > 0 && <strong>Score to beat: {beat}. </strong>}
         {game.how} <span>{game.keys}</span>
@@ -130,9 +145,10 @@ export function GamesPage() {
       window.history.replaceState(null, '', window.location.pathname)
     })
   }, [])
-  const save = useCallback((game: GameId, n: number) => {
+  // A new best score, or one more win
+  const save = useCallback((game: GameId, n?: number) => {
     setBest((b) => {
-      const next = { ...b, [game]: n }
+      const next = { ...b, [game]: n ?? (b[game] ?? 0) + 1 }
       try {
         localStorage.setItem(KEY, JSON.stringify(next))
       } catch {
@@ -150,7 +166,11 @@ export function GamesPage() {
   if (game) return (
     <>
       <h1 className="sr">{game.name}</h1>
-      <Stage key={game.id} game={game} best={best[game.id] ?? 0} beat={beat?.id === game.id ? beat.score : 0} onScore={(n) => save(game.id, n)} onBack={() => open(null)} />
+      {game.kind === 'score' ? (
+        <Stage key={game.id} game={game} best={best[game.id] ?? 0} beat={beat?.id === game.id ? beat.score : 0} onScore={(n) => save(game.id, n)} onBack={() => open(null)} />
+      ) : (
+        <Match key={game.id} game={game} wins={best[game.id] ?? 0} onWin={() => save(game.id)} onBack={() => open(null)} />
+      )}
     </>
   )
   return (
@@ -159,7 +179,7 @@ export function GamesPage() {
         <h1 className="role-title" ref={title} tabIndex={-1} data-page-title="">
           Take a break
         </h1>
-        <p>Four quick games, about a minute each. Your best scores are saved on this device.</p>
+        <p>Ten games. Go for a high score, take on the computer, or work out a word.</p>
       </div>
       <section className="gl">
         {games.map((g) => (
@@ -167,7 +187,7 @@ export function GamesPage() {
             <Art id={g.id} />
             <b>{g.name}</b>
             <span>{g.text}</span>
-            <small>{best[g.id] ? `Best score ${best[g.id]}` : 'Play'}</small>
+            <small>{best[g.id] ? (g.kind === 'score' ? `Best score ${best[g.id]}` : `Won ${best[g.id]}`) : 'Play'}</small>
           </button>
         ))}
       </section>

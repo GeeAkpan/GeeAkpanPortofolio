@@ -34,7 +34,7 @@ export const arrow: Make = (a) => {
     stuck = []
     missed = null
   }
-  const bow = (): P => ({ x: 50 + 17 * a.u + (hand.x - 50) * 0.3, y: a.H - 2 * a.u })
+  const bow = (): P => ({ x: 50 + 17 * a.u + (hand.x - 50) * 0.3, y: a.H + 3 * a.u })
   const loose = () => {
     if (drawn < 0) return
     const p = aim()
@@ -132,7 +132,7 @@ export const arrow: Make = (a) => {
       const pull = Math.max(0, drawn)
       const p = aim()
       const u = a.u
-      const top = { x: b.x - 9 * u, y: b.y - 40 * u }
+      const top = { x: b.x - 9 * u, y: b.y - 31 * u }
       const nock = { x: b.x - 6 * u - pull * 2 * u, y: b.y - (4 - pull * 7) * u }
       line(c, top.x, top.y, nock.x, nock.y, a.px(2), PAPER)
       line(c, nock.x, nock.y, b.x - 9 * u, b.y + 34 * u, a.px(2), PAPER)
@@ -140,7 +140,7 @@ export const arrow: Make = (a) => {
         const dx = p.x - nock.x
         const dy = p.y - nock.y
         const len = Math.hypot(dx, dy) || 1
-        const reach = (26 - pull * 5) * u
+        const reach = (22 - pull * 5) * u
         const tip = { x: nock.x + (dx / len) * reach, y: nock.y + (dy / len) * reach }
         line(c, nock.x, nock.y, tip.x, tip.y, 1.1 * u, INK)
         disc(c, tip.x, tip.y, 1.1 * u, INK)
@@ -148,7 +148,7 @@ export const arrow: Make = (a) => {
       }
       c.beginPath()
       c.moveTo(top.x, top.y)
-      c.bezierCurveTo(b.x + 6 * u, b.y - 30 * u, b.x + 2 * u, b.y - 18 * u, b.x + 3 * u, b.y - 8 * u)
+      c.bezierCurveTo(b.x + 5 * u, b.y - 25 * u, b.x + 2 * u, b.y - 17 * u, b.x + 3 * u, b.y - 8 * u)
       c.bezierCurveTo(b.x + 4 * u, b.y + 4 * u, b.x + 6 * u, b.y + 20 * u, b.x - 9 * u, b.y + 34 * u)
       c.lineWidth = 2.6 * u
       c.lineCap = 'round'

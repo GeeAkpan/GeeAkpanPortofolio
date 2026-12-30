@@ -50,7 +50,9 @@ src/
 
 ## Games
 
-`/games/` has four canvas games. Players can put a name and score on a public top 10 per game, kept in the `game_scores` table of the `geeakpan-co` Supabase project. **To remove an entry, delete its row.** The name filter is in `supabase/functions/scores/names.ts`.
+`/games/` has ten games. The four action games and 9-ball are drawn on a canvas (`src/games`); chess, checkers, mancala and the word games are React screens in `src/components/play` with their rules in `src/games`. Five games have a public top 10 kept in the `game_scores` table of the `geeakpan-co` Supabase project. **To remove an entry, delete its row.** The name filter is in `supabase/functions/scores/names.ts`. A new game with a score also needs a line in the `scores` function, the table's check, `api/_score.ts` and `api/score.ts`.
+
+Shared results live at `/s/<game>/<score or level>/`; the banner is drawn by `api/score.ts`.
 
 ## Common changes
 

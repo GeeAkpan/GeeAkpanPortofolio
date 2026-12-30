@@ -1,5 +1,5 @@
 /*
- * A small 2D canvas engine shared by the four games. The world is always 100 units wide; its height follows the shape of
+ * A small 2D canvas engine shared by the canvas games. The world is always 100 units wide; its height follows the shape of
  * the screen. `u` is a size unit that keeps things a sensible size on wide laptops and tall phones alike.
  */
 export type P = { x: number; y: number }

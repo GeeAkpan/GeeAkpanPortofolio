@@ -3,6 +3,7 @@ import { games, type GameId } from '../data/games'
 import { saveScore, topScores, type Row } from '../data/scores'
 import { ServerError } from '../data/server'
 
+const scored = games.filter((g) => g.kind === 'score')
 const NAME = 'player-name'
 const problems: Record<string, string> = {
   name: 'Please use another name: 2 to 16 letters or numbers.',
@@ -61,7 +62,7 @@ export function SaveScore({ game, score, ticket, onSaved }: { game: GameId; scor
   )
 }
 
-/** Top 10. Shows one game when `only` is given, otherwise tabs for all four. `fresh` replaces the list after a save. */
+/** Top 10. Shows one game when `only` is given, otherwise tabs for every game with a score. `fresh` replaces the list after a save. */
 export function Leaderboard({ only, fresh, me }: { only?: GameId; fresh?: Row[]; me?: string }) {
   const [tab, setTab] = useState<GameId>('shooting')
   const [lists, setLists] = useState<Partial<Record<GameId, Row[] | 'failed'>>>({})
@@ -82,7 +83,7 @@ export function Leaderboard({ only, fresh, me }: { only?: GameId; fresh?: Row[];
         <h2>{only ? `${game.name} leaderboard` : 'Leaderboard'}</h2>
         {!only && (
           <div className="lb__tabs">
-            {games.map((g) => (
+            {scored.map((g) => (
               <button key={g.id} type="button" aria-pressed={g.id === id} onClick={() => setTab(g.id)}>
                 {g.name}
               </button>

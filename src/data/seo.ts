@@ -71,7 +71,7 @@ export const pages: PageMeta[] = [
     path: '/games/',
     title: `Games | ${name}`,
     description:
-      'Take a break with four quick 2D browser games on the portfolio of Godswill Akpan: shooting, bow and arrow, basketball and darts. Free, on phone or laptop.',
+      'Play ten free browser games on the portfolio of Godswill Akpan: chess, checkers, mancala, 9-ball, darts, basketball, archery, shooting and two word games.',
   },
   {
     id: 'book',

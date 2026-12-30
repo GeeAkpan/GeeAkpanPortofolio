@@ -12,7 +12,8 @@ const RULES: Record<string, { max: number; time: number }> = {
   shooting: { max: 700, time: 28 },
   arrow: { max: 100, time: 9 },
   basketball: { max: 30, time: 12 },
-  darts: { max: 540, time: 5 },
+  darts: { max: 999, time: 15 },
+  scramble: { max: 300, time: 55 },
 }
 const HOURS = 3
 
