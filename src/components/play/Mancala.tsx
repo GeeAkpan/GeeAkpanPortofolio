@@ -61,7 +61,7 @@ export default function Mancala({ level, tell, done }: PlayProps) {
   )
   return (
     <div className="mc">
-      {store(13, 'Computer')}
+      {store(13, 'Them')}
       <div className="mc__pits">
         {[12, 11, 10, 9, 8, 7].map((i) => (
           <div key={i} className={`mc__pit${frame?.at === i ? ' is-at' : ''}`} aria-label={`Computer pit, ${p[i]} seeds`} role="img">
