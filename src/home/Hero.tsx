@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef, type CSSProperties } from 'react'
+import { Fragment, memo, useEffect, useRef, type CSSProperties } from 'react'
 import { href } from '../data/seo'
 import { profile } from '../data/content'
 import { highlights, titles } from '../data/home'
@@ -63,14 +63,16 @@ export const Hero = memo(function Hero() {
         <div>
           <p className="orbit__line">
             {titles.map((t, i) => (
-              <span key={t.role}>
-                {i > 0 && (i === titles.length - 1 ? ', and ' : ', ')}
-                <button type="button" data-role={t.role} aria-pressed={i === 0}>
-                  {t.text}
-                </button>
-              </span>
+              <Fragment key={t.role}>
+                {i > 0 && (i === titles.length - 1 ? ' and ' : ' ')}
+                <span>
+                  <button type="button" data-role={t.role} aria-pressed={i === 0}>
+                    {t.text}
+                  </button>
+                  {i === titles.length - 1 ? '.' : ','}
+                </span>
+              </Fragment>
             ))}
-            .
           </p>
           <p className="orbit__open">{profile.availability}</p>
         </div>

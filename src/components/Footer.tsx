@@ -5,21 +5,6 @@ import { MailButton } from './MailButton'
 import { Wordmark } from './Wordmark'
 import { mountFooter } from '../home/footer'
 
-const banner = ['Product Manager', 'Growth Marketer', 'Community Builder', 'Developer Advocate', 'Software Engineer']
-
-function Banner() {
-  return (
-    <span>
-      {banner.map((t) => (
-        <span key={t}>
-          {t}
-          <i>✦</i>
-        </span>
-      ))}
-    </span>
-  )
-}
-
 /**
  * The page lifts like a curtain to show this. `.ft` is a window in the page; `.ft__in` stays fixed to the
  * screen behind it. On very short screens it is an ordinary footer.
@@ -31,17 +16,8 @@ export function Footer({ route }: { route: string }) {
     <footer className="ft" ref={root}>
       <div className="ft__in">
         <div className="ft__glow" />
-        <div className="ft__grid" />
         <div className="ft__name" aria-hidden="true">
           {profile.first}
-        </div>
-        <div className="ft__banner" aria-hidden="true">
-          <div>
-            <Banner />
-            <Banner />
-            <Banner />
-            <Banner />
-          </div>
         </div>
         <div className="ft__mid">
           <h2>Let's talk for {profile.booking.length}</h2>
