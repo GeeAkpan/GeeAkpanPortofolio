@@ -19,6 +19,7 @@ Deploy `dist/` anywhere. On Vercel: import the repo, framework preset **Vite**, 
 api/github.ts              ← Vercel function: live GitHub contribution graph, cached for 5 minutes
 supabase/                  ← call booking: the database tables and the `calls` function
 src/
+  data/games.ts            ← names and instructions for the Games page; the games are in games/
   data/services.ts         ← services people can add on the Book page
   data/content.ts          ← profile, engineering sections, stack
   data/roles.ts            ← the five role pages (Product, Growth, Community, DevRel, Engineering)

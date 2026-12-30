@@ -23,7 +23,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
-@media (max-width: 1020px) { html { scroll-padding-top: 84px; } }
+@media (max-width: 1100px) { html { scroll-padding-top: 84px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--display); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
@@ -295,3 +295,48 @@ button.tag:hover { border-color: var(--accent); color: var(--accent); }
 .rcpt__paper .rcpt__total { margin-top: 6px; font-size: 18px; font-weight: 700; line-height: 26px; }
 .rcpt__paper svg { display: block; width: 100%; height: 34px; margin: 14px 0 8px; fill: #2a2926; }
 @media (max-width: 560px) { .hero { padding-top: 48px; } .hero--role + section { padding-top: 8px; } }
+
+/* ---- Games ---- */
+.gl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding-top: 8px; }
+.gc { display: flex; flex-direction: column; min-height: 380px; padding: 24px; border: 0; border-radius: 30px; color: #141414; text-align: left; font: inherit; cursor: pointer; transition: translate 0.35s var(--ease), scale 0.14s var(--ease); }
+.gc svg { width: 128px; margin: 6px auto auto; transition: rotate 0.5s var(--ease), scale 0.5s var(--ease); }
+.gc b { margin-top: 24px; font-size: 27px; line-height: 1.05; letter-spacing: -0.04em; }
+.gc span { margin-top: 8px; line-height: 1.4; }
+.gc small { align-self: flex-start; margin-top: 18px; padding: 10px 18px; border-radius: 99px; background: #141414; color: #fff; font-size: 15px; font-weight: 600; line-height: 1.3; }
+.gc:active { scale: 0.98; }
+@media (hover: hover) { .gc:hover { translate: 0 -6px; } .gc:hover svg { rotate: -8deg; scale: 1.08; } }
+.gs { padding-top: 20px; }
+.gs__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.gs__bar .btn { min-height: 44px; padding: 0 18px; font-size: 15px; }
+.gs__bar p { display: flex; gap: clamp(14px, 3vw, 32px); margin: 0; color: var(--muted); font-size: 15px; }
+.gs__bar b { margin-left: 3px; color: var(--ink); font-size: 22px; letter-spacing: -0.03em; }
+.gs__box { position: relative; height: clamp(400px, calc(100vh - 250px), 680px); height: clamp(400px, calc(100svh - 250px), 680px); overflow: hidden; border-radius: 30px; background: var(--c); color: #141414; }
+.gs canvas { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; }
+.gs canvas:focus { outline: none; }
+.gs canvas:focus-visible { outline: 3px solid #141414; outline-offset: -3px; border-radius: 30px; }
+.gs__end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: color-mix(in srgb, var(--c) 86%, transparent); animation: gs-in 0.4s var(--ease); }
+@keyframes gs-in { from { opacity: 0; } }
+.gs__end small { font-size: 19px; font-weight: 600; }
+.gs__end strong { margin: 4px 0 22px; font-size: clamp(96px, 16vw, 180px); font-weight: 850; line-height: 0.9; letter-spacing: -0.06em; }
+.gs__end div { display: flex; gap: 10px; }
+.gs__end .btn { min-height: 54px; padding: 0 26px; background: #141414; color: #fff; }
+.gs__end .gs__more { background: #fff; color: #141414; }
+.gs__how { margin: 14px 0 0; }
+.gs__how span { color: var(--muted); }
+.gs__fail { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; text-align: center; }
+@media (max-width: 1000px) { .gl { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gc { min-height: 330px; } }
+@media (hover: none) { .gs__how span { display: none; } }
+@media (max-width: 560px) {
+  .gl { gap: 10px; }
+  .gc { min-height: 288px; padding: 16px; border-radius: 24px; }
+  .gc svg { width: 84px; }
+  .gc b { margin-top: 16px; font-size: 22px; }
+  .gc span { font-size: 14.5px; line-height: 1.35; }
+  .gc small { margin-top: 14px; padding: 9px 15px; font-size: 14px; }
+  .gs { padding-top: 10px; }
+  .gs__box { height: clamp(380px, calc(100svh - 215px), 640px); border-radius: 24px; }
+  .gs__bar p { gap: 12px; font-size: 14px; }
+  .gs__bar b { font-size: 19px; }
+  .gs__bar .btn { padding: 0 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .gc, .gc svg { transition: none; } .gs__end { animation: none; } }
