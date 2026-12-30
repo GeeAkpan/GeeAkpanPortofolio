@@ -1,11 +1,12 @@
 // Booking for geeakpan.co/book. GET lists open times; POST books or cancels one.
-// Emails go out once RESEND_API_KEY and CALLS_FROM are set as function secrets. MEET_LINK is the video room.
+// Emails go out once RESEND_API_KEY is set as a function secret. The video room is call_settings.meet_link.
 import { createClient } from 'jsr:@supabase/supabase-js@2'
 
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
 const OWNER = 'godswillakp18@gmail.com'
 const SITE = 'https://geeakpan.co'
 const MINUTES = 30
+const FROM = 'Godswill Akpan <calls@geeakpan.co>'
 
 type Call = { id: string; start_at: string; name: string; email: string; note: string; services: string[]; time_zone: string; status: string }
 
@@ -32,11 +33,10 @@ const when = (iso: string, tz: string) =>
   new Intl.DateTimeFormat('en-GB', { timeZone: tz, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' }).format(new Date(iso))
 
 /** Calendar invite, so the call lands in both calendars (or leaves them when it is cancelled). */
-function invite(c: Call, cancelled: boolean) {
+function invite(c: Call, cancelled: boolean, meet: string | null) {
   const stamp = (d: Date) => d.toISOString().replace(/[-:]|\.\d{3}/g, '')
   const esc = (s: string) => s.replace(/([\\;,])/g, '\\$1').replace(/\r?\n/g, '\\n')
   const start = new Date(c.start_at)
-  const meet = Deno.env.get('MEET_LINK')
   const lines = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//geeakpan.co//calls//EN', `METHOD:${cancelled ? 'CANCEL' : 'REQUEST'}`,
     'BEGIN:VEVENT', `UID:${c.id}@geeakpan.co`, `SEQUENCE:${cancelled ? 1 : 0}`, `DTSTAMP:${stamp(new Date())}`,
@@ -53,11 +53,11 @@ function invite(c: Call, cancelled: boolean) {
 
 async function send(c: Call, cancelled = false): Promise<boolean> {
   const key = Deno.env.get('RESEND_API_KEY')
-  const from = Deno.env.get('CALLS_FROM')
-  if (!key || !from) return false
-  const meet = Deno.env.get('MEET_LINK')
+  if (!key) return false
+  const { data: settings } = await db.from('call_settings').select('meet_link').maybeSingle<{ meet_link: string | null }>()
+  const meet = settings?.meet_link ?? null
   const list = c.services.length ? c.services.join(', ') : 'Open topic'
-  const ics = btoa(String.fromCharCode(...new TextEncoder().encode(invite(c, cancelled))))
+  const ics = btoa(String.fromCharCode(...new TextEncoder().encode(invite(c, cancelled, meet))))
   const attachments = [{ filename: 'call.ics', content: ics, content_type: `text/calendar; method=${cancelled ? 'CANCEL' : 'REQUEST'}` }]
   const page = (lines: string[]) => `<div style="font:16px/1.6 system-ui,sans-serif;color:#141414;max-width:520px">${lines.map((l) => `<p>${l}</p>`).join('')}</div>`
   const link = `${SITE}/book/?cancel=${c.id}`
@@ -76,13 +76,13 @@ async function send(c: Call, cancelled = false): Promise<boolean> {
     when(c.start_at, 'Africa/Lagos'),
     `Services: ${html(list)}`,
     ...(c.note ? [`Note: ${html(c.note)}`] : []),
-    ...(cancelled ? [] : [`<a href="${link}">Cancel this call</a>`]),
+    ...(cancelled ? [] : [...(meet ? [`Join: <a href="${html(meet)}">${html(meet)}</a>`] : []), `<a href="${link}">Cancel this call</a>`]),
   ]
   const mail = (to: string, reply_to: string, subject: string, body: string[]) =>
     fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from, to, reply_to, subject, html: page(body), attachments }),
+      body: JSON.stringify({ from: FROM, to, reply_to, subject, html: page(body), attachments }),
     }).then(async (r) => {
       if (!r.ok) console.error('email failed', r.status, await r.text())
       return r.ok
