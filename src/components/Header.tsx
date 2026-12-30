@@ -1,8 +1,9 @@
-import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { href } from '../data/seo'
 import { profile } from '../data/content'
+import { highlights, type RoleId } from '../data/home'
+import { roles } from '../data/roles'
 import { useTheme } from '../hooks/useTheme'
-import { still } from '../home/motion'
 import { Wordmark } from './Wordmark'
 
 type Item = { id: string; label: string; from: string; to: string; icon: ReactNode }
@@ -18,35 +19,10 @@ const items: Item[] = [
   { id: 'memories', label: 'Memories', from: 'community', to: 'product', icon: <path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM9 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM21 15l-3.1-3.1a2 2 0 0 0-2.8 0L6 21" /> },
 ]
 
-/**
- * Icon pills that open to show their name, after the 21st.dev Gradient Menu. In the header on laptops, in a bar at the
- * bottom of the screen on phones and tablets. The current page stays open.
- */
+/** Laptops: icon pills that open to show their name, after the 21st.dev Gradient Menu. The current page stays open. */
 function Nav({ route }: { route: string }) {
-  const nav = useRef<HTMLElement>(null)
-
-  // Touch screens have no hover, so once per visit each pill opens in turn to say its name.
-  useEffect(() => {
-    if (!window.matchMedia('(hover: none)').matches || still()) return
-    try {
-      if (sessionStorage.getItem('nav-seen')) return
-      sessionStorage.setItem('nav-seen', '1')
-    } catch {
-      return
-    }
-    const links = [...nav.current!.querySelectorAll('a')]
-    const timers = links.flatMap((a, i) => [
-      window.setTimeout(() => a.classList.add('is-open'), 1400 + i * 420),
-      window.setTimeout(() => a.classList.remove('is-open'), 1400 + (i + 1) * 420),
-    ])
-    return () => {
-      timers.forEach(clearTimeout)
-      links.forEach((a) => a.classList.remove('is-open'))
-    }
-  }, [])
-
   return (
-    <nav className="gm" aria-label="Main" ref={nav}>
+    <nav className="gm" aria-label="Main">
       {items.map((l) => (
         <a key={l.id} href={href(l.id)} aria-current={route === l.id ? 'page' : undefined} style={{ '--from': `var(--${l.from})`, '--to': `var(--${l.to})` } as CSSProperties}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -56,6 +32,73 @@ function Nav({ route }: { route: string }) {
         </a>
       ))}
     </nav>
+  )
+}
+
+const themeIcon = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <circle cx="12" cy="12" r="8" />
+    <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" />
+  </svg>
+)
+
+/** Phones and tablets: a full-screen menu, one band per role in its own colour. */
+function Menu({ route, theme, toggle }: { route: string; theme: string; toggle: () => void }) {
+  const [open, setOpen] = useState(false)
+  const button = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const behind = document.querySelectorAll<HTMLElement>('main, .ft')
+    behind.forEach((el) => (el.inert = true))
+    document.documentElement.classList.add('is-menu')
+    const wide = window.matchMedia('(min-width: 1021px)')
+    const close = () => setOpen(false)
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      close()
+      button.current?.focus()
+    }
+    wide.addEventListener('change', close)
+    document.addEventListener('keydown', key)
+    return () => {
+      behind.forEach((el) => (el.inert = false))
+      document.documentElement.classList.remove('is-menu')
+      wide.removeEventListener('change', close)
+      document.removeEventListener('keydown', key)
+    }
+  }, [open])
+
+  const at = (id: string) => (route === id ? 'page' : undefined)
+  const close = () => setOpen(false)
+  return (
+    <>
+      <button type="button" ref={button} className="btn btn--soft mn__btn" aria-expanded={open} aria-controls="menu" aria-label="Menu" onClick={() => setOpen(!open)}>
+        <i />
+        <i />
+      </button>
+      <nav className="mn" id="menu" aria-label="Main" hidden={!open}>
+        {roles.map((r, i) => (
+          <a key={r.id} className="mn__role" href={href(r.id)} aria-current={at(r.id)} onClick={close} style={{ background: `var(--${r.id})`, '--i': i } as CSSProperties}>
+            <b>{r.nav}</b>
+            <span>
+              {highlights[r.id as RoleId].value} {highlights[r.id as RoleId].short}
+            </span>
+          </a>
+        ))}
+        <div className="mn__more" style={{ '--i': roles.length } as CSSProperties}>
+          <a href={href('writing')} aria-current={at('writing')} onClick={close}>
+            Writing
+          </a>
+          <a href={href('memories')} aria-current={at('memories')} onClick={close}>
+            Memories
+          </a>
+          <button type="button" onClick={toggle} aria-label="Dark mode" aria-pressed={theme === 'dark'}>
+            {themeIcon}
+          </button>
+        </div>
+      </nav>
+    </>
   )
 }
 
@@ -72,11 +115,9 @@ export function Header({ route }: { route: string }) {
           Book a call
         </a>
         <button type="button" className="btn btn--soft hd__theme" onClick={toggle} aria-label="Dark mode" aria-pressed={theme === 'dark'}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="8" />
-            <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" />
-          </svg>
+          {themeIcon}
         </button>
+        <Menu route={route} theme={theme} toggle={toggle} />
       </div>
     </header>
   )
