@@ -41,7 +41,7 @@
 }
 @media (prefers-reduced-motion: reduce) { .gm a, .gm a::before, .gm a::after, .gm svg, .gm span { transition: none; } }
 .mn__btn, .mn { display: none; }
-@media (max-width: 1020px) {
+@media (max-width: 1100px) {
   .hd__in { min-height: 64px; }
   .gm, .hd .hd__theme { display: none; }
   .hd .mn__btn { position: relative; display: block; flex: none; width: 44px; padding: 0; }
@@ -61,12 +61,13 @@
   .mn__role[aria-current] b::after { content: ''; display: inline-block; width: 0.3em; height: 0.3em; margin-left: 0.25em; border-radius: 50%; background: #141414; vertical-align: 0.12em; }
   .mn__more { flex: none; position: relative; display: flex; gap: 8px; padding: 16px max(16px, 3.5vw) max(16px, env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; background: #141414; animation: mn-in 0.45s var(--ease) backwards; animation-delay: calc(var(--i) * 35ms); }
   .mn__more a, .mn__more button { display: grid; place-items: center; min-height: 54px; border: 0; border-radius: 99px; background: #ffffff1c; color: #f8f8f6; font: 600 17px var(--display); cursor: pointer; }
-  .mn__more a { flex: 1; }
+  .mn__more a { flex: 1 1 auto; padding: 0 8px; }
   .mn__more a[aria-current] { background: #f8f8f6; color: #141414; }
   .mn__more button { width: 54px; }
   .mn__more svg { width: 22px; }
   .mn :focus-visible { outline: 3px solid #141414; outline-offset: -8px; border-radius: 20px; }
   .mn__more :focus-visible { outline-color: var(--engineering); outline-offset: 2px; border-radius: 99px; }
+  @media (max-width: 380px) { .mn__more { gap: 6px; } .mn__more a, .mn__more button { font-size: 15px; } .mn__more button { width: 48px; } }
   @keyframes mn-in { from { translate: 0 60px; opacity: 0; } }
 }
 @media (prefers-reduced-motion: reduce) { .mn__role, .mn__more { animation: none; } .mn__btn i { transition: none; } }

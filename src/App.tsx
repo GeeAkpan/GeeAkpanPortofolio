@@ -5,6 +5,7 @@ import { RolePage } from './components/RolePage'
 import { WritingPage } from './components/Writing'
 import { MemoriesPage } from './components/Memories'
 import { BookPage } from './components/Book'
+import { GamesPage } from './components/Games'
 import { roles } from './data/roles'
 import { useRoute } from './hooks/useRoute'
 import { setCurrentPage } from './data/seo'
@@ -22,7 +23,7 @@ export default function App({ initialRoute }: { initialRoute?: string }) {
         </main>
       ) : (
         <main className="wrap" key={route}>
-          {role ? <RolePage role={role} /> : route === 'writing' ? <WritingPage /> : route === 'memories' ? <MemoriesPage /> : <BookPage />}
+          {role ? <RolePage role={role} /> : route === 'writing' ? <WritingPage /> : route === 'memories' ? <MemoriesPage /> : route === 'games' ? <GamesPage /> : <BookPage />}
         </main>
       )}
       <Footer route={route} />
