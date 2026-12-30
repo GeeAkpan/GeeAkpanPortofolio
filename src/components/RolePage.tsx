@@ -1,10 +1,12 @@
+import type { CSSProperties } from 'react'
 import { href } from '../data/seo'
 import type { Role } from '../data/roles'
 import { stack } from '../data/content'
+import { highlights, type RoleId } from '../data/home'
 import { Contact } from './Contact'
 import { EntrySection } from './EntrySection'
 import { Logo } from './Logo'
-import { PhotoFigure } from './PhotoFigure'
+import { RoleArt } from './RoleArt'
 import { Stats } from './Stats'
 
 function ToolGroups({ groups, title }: { groups: Record<string, string[]>; title: string }) {
@@ -32,22 +34,27 @@ function ToolGroups({ groups, title }: { groups: Record<string, string[]>; title
 }
 
 export function RolePage({ role }: { role: Role }) {
+  const top = highlights[role.id as RoleId]
   return (
     <>
-      <div className="hero hero--role">
-        <div className="hero__grid">
-          <div>
-            <p className="eyebrow">Portfolio · {role.nav}</p>
-            <h1 className="role-title">{role.title}</h1>
-            {role.intro.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-            <Contact />
-          </div>
-          <PhotoFigure photo={role.photo} eager />
+      <div className="rp" style={{ '--c': `var(--${role.id})` } as CSSProperties}>
+        <div>
+          <a className="rp__back" href={href('overview')} data-back="">
+            ← All roles
+          </a>
+          <h1 tabIndex={-1} data-page-title="">
+            {role.title}
+          </h1>
+          {role.intro.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+          <span className="num">{top.value}</span>
+          <small>{top.label}</small>
         </div>
-        <Stats stats={role.stats} />
+        <RoleArt role={role.id as RoleId} />
       </div>
+      <Stats stats={role.stats.filter((s) => s.value !== top.value)} />
+      <Contact />
 
       {role.orgs && (
         <section>
@@ -113,7 +120,7 @@ export function RolePage({ role }: { role: Role }) {
           <h2>Other roles</h2>
         </div>
         <p className="intro">
-          <a href={href('overview')}>See all roles →</a>
+          <a href={href('overview')} data-back="">See all roles →</a>
         </p>
       </section>
     </>

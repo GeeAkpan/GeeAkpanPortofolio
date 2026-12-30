@@ -1,11 +1,10 @@
-import { href } from '../data/seo'
 import { useState } from 'react'
-import { mediumPosts, outlets, posts, substackPosts, type Post } from '../data/writing'
+import { mediumPosts, outlets, substackPosts, type Post } from '../data/writing'
 import { Books } from './Books'
 import { Contact } from './Contact'
 
 const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
-const formatDate = (d: string) => fmt.format(new Date(`${d}T00:00:00Z`))
+export const formatDate = (d: string) => fmt.format(new Date(`${d}T00:00:00Z`))
 
 /** Cover image from Medium or Substack. If it can't load (offline, or a host that blocks outside images), shows a placeholder instead. */
 function Cover({ post }: { post: Post }) {
@@ -22,10 +21,6 @@ function Cover({ post }: { post: Post }) {
       <img src={post.cover} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
     </div>
   )
-}
-
-function SourceLabel({ post }: { post: Post }) {
-  return <span className="post__src">{outlets[post.source ?? 'medium'].name}</span>
 }
 
 export function PostList({ items }: { items: Post[] }) {
@@ -52,32 +47,7 @@ export function PostList({ items }: { items: Post[] }) {
   )
 }
 
-/** Three newest posts across Medium and Substack, for the home page */
-export function LatestWriting() {
-  return (
-    <section id="latest-writing">
-      <div className="sec-head">
-        <h2>Latest writing</h2>
-        <small>
-          <a href={href('writing')}>All {posts.length} posts →</a>
-        </small>
-      </div>
-      <div className="post-cards">
-        {posts.slice(0, 3).map((p) => (
-          <a key={p.href} className="post-card" href={p.href}>
-            <Cover post={p} />
-            <time dateTime={p.date}>
-              {formatDate(p.date)} · <SourceLabel post={p} />
-            </time>
-            <h3>{p.title}</h3>
-            <p>{p.summary}</p>
-          </a>
-        ))}
-      </div>
-    </section>
-  )
-}
-
+/** Full page at #writing */
 function OutletSection({ source, items }: { source: 'medium' | 'substack'; items: Post[] }) {
   const o = outlets[source]
   return (

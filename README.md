@@ -16,19 +16,33 @@ Deploy `dist/` anywhere. On Vercel: import the repo, framework preset **Vite**, 
 ## Where things live
 
 ```
+api/github.ts              ← Vercel function: live GitHub contribution graph, cached for 5 minutes
+supabase/                  ← call booking: the database tables and the `calls` function
 src/
+  data/services.ts         ← services people can add on the Book page
   data/content.ts          ← profile, engineering sections, stack
   data/roles.ts            ← the five role pages (Product, Growth, Community, DevRel, Engineering)
-  assets/logos/            ← official Lisk, Avalanche, Sonic, Alchemy logos
+  data/home.ts             ← home page: ring cards, headline number per role, tool folders
+  data/github-snapshot.json ← shown until the live graph loads, or if it can't
+  home/                    ← home page sections (.tsx) and their motion (.ts): 3D ring, tool folders
   components/
-    Header.tsx             ← role nav + dark/light toggle
-    Overview.tsx           ← home page: intro + a card per role
-    RolePage.tsx           ← one role: intro, stats, logos, skills, work, quotes, tools
+    Header.tsx, Footer.tsx ← nav + dark/light toggle; full-screen footer
+    Overview.tsx           ← home page: puts the sections in order
+    RolePage.tsx           ← one role: colour panel, stats, logos, skills, work, quotes, tools
     EntrySection.tsx       ← one section: counter, "Show all", tag filter
-    Stack.tsx              ← grouped skills
+  hooks/useRoute.ts        ← page changes and the card-to-page transition
   hooks/useTheme.ts        ← theme state, saved to localStorage
-  index.css                ← tokens (:root) + all styles
+  index.css                ← tokens (:root) + inner pages
+  home.css                 ← header, footer, home page
 ```
+
+## Call booking
+
+`/book/` is our own booking system: services go in a cart, the visitor picks a time, and a receipt prints. Bookings live in the `calls` table of the `geeakpan-co` Supabase project.
+
+- **Change the hours:** edit `call_slots()` in Supabase, and `booking.hours` in `content.ts`.
+- **Block time off:** add a row to `call_blocks` (start and end). Those times disappear from the page.
+- **Emails:** set `RESEND_API_KEY`, `CALLS_FROM` and `MEET_LINK` as secrets for the `calls` function. Without them bookings are saved but nobody is emailed.
 
 ## Common changes
 
@@ -44,9 +58,8 @@ src/
 - Contact form posting to a Vercel function or Formspree
 - Screenshots per project (put images in `public/` and add an `image` field)
 - Blog/articles section pulled from Markdown files
-- GitHub activity from the GitHub API
 - Wallet connect demo (wagmi + RainbowKit) to show Web3 frontend skills live
 
 ## Pages
 
-Each role has its own address: `#product`, `#growth`, `#community`, `#devrel`, `#engineering`. Send recruiters the one that matches the job.
+Each role has its own address: `/product/`, `/growth/`, `/community/`, `/devrel/`, `/engineering/` (old `#product` links still work). Send recruiters the one that matches the job.
