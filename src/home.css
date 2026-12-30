@@ -148,7 +148,8 @@
 .orbit__play .b, .orbit__play[aria-pressed='true'] .a { display: none; }
 .orbit__play[aria-pressed='true'] .b { display: block; }
 
-.orbit__about { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 48px; align-items: start; width: var(--W); margin: auto; padding-block: 26px clamp(56px, 7vw, 100px); }
+/* The gap above the text is about 15% of the hero picture's height. */
+.orbit__about { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 48px; align-items: start; width: var(--W); margin: auto; padding-block: clamp(64px, 6.2vw, 92px) clamp(56px, 7vw, 100px); }
 .home .orbit__line { position: relative; isolation: isolate; font-size: clamp(20px, 2.1vw, 27px); line-height: 1.5; max-width: 25em; }
 .orbit__line::before { content: ''; position: absolute; z-index: -1; left: 0; top: 0; width: var(--w, 0); height: var(--h, 0); translate: var(--x, 0) var(--y, 0); background: var(--c); opacity: var(--o, 0); border-radius: 12px; transition: translate 0.5s var(--ease), width 0.5s var(--ease), background 0.4s, opacity 0.3s; }
 .orbit__line span { white-space: nowrap; }
