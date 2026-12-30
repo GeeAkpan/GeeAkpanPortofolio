@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type FocusEvent, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { href } from '../data/seo'
 import { profile } from '../data/content'
 import { highlights, type RoleId } from '../data/home'
@@ -6,45 +6,29 @@ import { roles } from '../data/roles'
 import { useTheme } from '../hooks/useTheme'
 import { Wordmark } from './Wordmark'
 
-const links = [...roles.map((r) => ({ id: r.id, label: r.nav, colour: `var(--${r.id})` })), { id: 'writing', label: 'Writing', colour: 'var(--engineering)' }, { id: 'memories', label: 'Memories', colour: 'var(--product)' }]
+type Item = { id: string; label: string; from: string; to: string; icon: ReactNode }
 
-/** Nav with one highlight that slides to the pointed-at link and rests on the current page. */
+// Each pill blends its role's colour into a neighbour's. Icons are from Lucide.
+const items: Item[] = [
+  { id: 'growth', label: 'Growth', from: 'growth', to: 'engineering', icon: <path d="M22 7 13.5 15.5l-5-5L2 17M16 7h6v6" /> },
+  { id: 'product', label: 'Product', from: 'product', to: 'community', icon: <path d="M21 8 12 3 3 8v8l9 5 9-5V8ZM3 8l9 5 9-5M12 13v8" /> },
+  { id: 'community', label: 'Community', from: 'community', to: 'devrel', icon: <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /> },
+  { id: 'devrel', label: 'DevRel', from: 'devrel', to: 'growth', icon: <path d="m3 11 18-5v12L3 14v-3ZM11.6 16.8a3 3 0 1 1-5.8-1.6" /> },
+  { id: 'engineering', label: 'Engineering', from: 'engineering', to: 'product', icon: <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" /> },
+  { id: 'writing', label: 'Writing', from: 'growth', to: 'devrel', icon: <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /> },
+  { id: 'memories', label: 'Memories', from: 'community', to: 'product', icon: <path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM9 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM21 15l-3.1-3.1a2 2 0 0 0-2.8 0L6 21" /> },
+]
+
+/** Laptops: icon pills that open to show their name, after the 21st.dev Gradient Menu. The current page stays open. */
 function Nav({ route }: { route: string }) {
-  const nav = useRef<HTMLElement>(null)
-
-  const light = useCallback((a: HTMLElement | null) => {
-    const el = nav.current
-    if (!el) return
-    el.querySelectorAll('a').forEach((l) => l.classList.toggle('lit', l === a))
-    el.style.setProperty('--no', a ? '1' : '0')
-    if (!a) return
-    el.style.setProperty('--nx', `${a.offsetLeft}px`)
-    el.style.setProperty('--nw', `${a.offsetWidth}px`)
-    el.style.setProperty('--nc', a.dataset.colour ?? '')
-  }, [])
-  const rest = useCallback(() => light(nav.current?.querySelector<HTMLElement>('[aria-current]') ?? null), [light])
-
-  useEffect(() => {
-    rest()
-    const el = nav.current!
-    const current = el.querySelector<HTMLElement>('[aria-current]')
-    if (current && el.scrollWidth > el.clientWidth) el.scrollTo({ left: current.offsetLeft - 60, behavior: 'smooth' })
-    const ro = new ResizeObserver(rest)
-    ro.observe(el)
-    document.fonts?.ready.then(rest)
-    return () => ro.disconnect()
-  }, [route, rest])
-
-  const point = (e: PointerEvent<HTMLAnchorElement>) => {
-    if (e.pointerType === 'mouse') light(e.currentTarget)
-  }
-  const focus = (e: FocusEvent<HTMLAnchorElement>) => light(e.currentTarget)
-
   return (
-    <nav className="nv" aria-label="Main" ref={nav} onPointerLeave={rest} onBlur={rest}>
-      {links.map((l) => (
-        <a key={l.id} href={href(l.id)} aria-current={route === l.id ? 'page' : undefined} data-colour={l.colour} onPointerEnter={point} onFocus={focus}>
-          {l.label}
+    <nav className="gm" aria-label="Main">
+      {items.map((l) => (
+        <a key={l.id} href={href(l.id)} aria-current={route === l.id ? 'page' : undefined} style={{ '--from': `var(--${l.from})`, '--to': `var(--${l.to})` } as CSSProperties}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            {l.icon}
+          </svg>
+          <span>{l.label}</span>
         </a>
       ))}
     </nav>
@@ -95,14 +79,14 @@ function Menu({ route, theme, toggle }: { route: string; theme: string; toggle: 
       </button>
       <nav className="mn" id="menu" aria-label="Main" hidden={!open}>
         {roles.map((r, i) => (
-          <a key={r.id} className="mn__role" href={href(r.id)} aria-current={at(r.id)} onClick={close} style={{ background: `var(--${r.id})`, '--i': i } as React.CSSProperties}>
+          <a key={r.id} className="mn__role" href={href(r.id)} aria-current={at(r.id)} onClick={close} style={{ background: `var(--${r.id})`, '--i': i } as CSSProperties}>
             <b>{r.nav}</b>
             <span>
               {highlights[r.id as RoleId].value} {highlights[r.id as RoleId].short}
             </span>
           </a>
         ))}
-        <div className="mn__more" style={{ '--i': roles.length } as React.CSSProperties}>
+        <div className="mn__more" style={{ '--i': roles.length } as CSSProperties}>
           <a href={href('writing')} aria-current={at('writing')} onClick={close}>
             Writing
           </a>

@@ -17,16 +17,33 @@
 .hd .btn { min-height: 44px; padding: 0 18px; font-size: 15px; }
 .hd .hd__theme { width: 44px; padding: 0; }
 .hd__theme svg { width: 20px; }
-.nv { position: relative; display: flex; isolation: isolate; }
-/* one highlight slides between the links */
-.nv::before { content: ''; position: absolute; z-index: -1; top: 0; left: 0; height: 100%; width: var(--nw, 0); translate: var(--nx, 0) 0; background: var(--nc, var(--line)); border-radius: 99px; opacity: var(--no, 0); transition: translate 0.3s var(--ease), width 0.3s var(--ease), background 0.3s, opacity 0.2s; }
-.nv a { flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 13px; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; border-radius: 99px; transition: color 0.2s; }
-.nv a.lit { color: #141414; }
-@media (max-width: 1120px) { .nv a { padding: 0 8px; } }
+/* Laptops: icon pills that open to show their name */
+.gm { display: flex; gap: 6px; margin-right: 8px; view-transition-name: nav; }
+.gm a { position: relative; isolation: isolate; display: inline-grid; grid-template-columns: 0fr; align-items: center; min-width: 44px; height: 44px; border-radius: 99px; background: var(--panel); color: var(--ink); text-decoration: none; box-shadow: 0 1px 2px #1414121a, 0 8px 20px #1410120d; transition: grid-template-columns 0.45s var(--ease), box-shadow 0.45s; }
+.gm a:hover { color: #141414; }
+.gm a::before, .gm a::after { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: 99px; background: linear-gradient(45deg, var(--from), var(--to)); opacity: 0; transition: opacity 0.45s; }
+/* soft glow under the open pill */
+.gm a::after { z-index: -2; inset: 10px 4px -8px; filter: blur(12px); }
+.gm svg { position: absolute; left: 50%; top: 50%; width: 21px; height: 21px; margin: -10.5px; transition: scale 0.35s var(--ease), opacity 0.2s; }
+.gm span { min-width: 0; overflow: hidden; text-align: center; white-space: nowrap; font-size: 15px; font-weight: 650; line-height: 44px; color: #141414; scale: 0.6; opacity: 0; transition: scale 0.4s var(--ease), opacity 0.2s; }
+.gm span::before, .gm span::after { content: ''; display: inline-block; width: 18px; }
+.gm a[aria-current], .gm a:focus-visible, .gm a:active { grid-template-columns: 1fr; box-shadow: none; }
+:is(.gm a[aria-current], .gm a:focus-visible, .gm a:active)::before { opacity: 1; }
+:is(.gm a[aria-current], .gm a:focus-visible, .gm a:active)::after { opacity: 0.55; }
+:is(.gm a[aria-current], .gm a:focus-visible, .gm a:active) svg { scale: 0; opacity: 0; }
+:is(.gm a[aria-current], .gm a:focus-visible, .gm a:active) span { scale: 1; opacity: 1; transition-delay: 0.08s; }
+@media (hover: hover) {
+  .gm a:hover { grid-template-columns: 1fr; box-shadow: none; }
+  .gm a:hover::before { opacity: 1; }
+  .gm a:hover::after { opacity: 0.55; }
+  .gm a:hover svg { scale: 0; opacity: 0; }
+  .gm a:hover span { scale: 1; opacity: 1; transition-delay: 0.08s; }
+}
+@media (prefers-reduced-motion: reduce) { .gm a, .gm a::before, .gm a::after, .gm svg, .gm span { transition: none; } }
 .mn__btn, .mn { display: none; }
 @media (max-width: 1020px) {
   .hd__in { min-height: 64px; }
-  .nv, .hd .hd__theme { display: none; }
+  .gm, .hd .hd__theme { display: none; }
   .hd .mn__btn { position: relative; display: block; flex: none; width: 44px; padding: 0; }
   .mn__btn i { position: absolute; left: 13px; top: 21px; width: 18px; height: 2.5px; border-radius: 2px; background: currentColor; translate: 0 -3.5px; transition: translate 0.25s var(--ease), rotate 0.25s var(--ease); }
   .mn__btn i + i { translate: 0 3.5px; }
