@@ -1,5 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { gameArt } from '../data/gameArt'
 import { games, type GameId, type GameInfo } from '../data/games'
+import { startRound, type Row } from '../data/scores'
+import { Leaderboard, SaveScore } from './Leaderboard'
+import { ShareScore } from './ShareScore'
 
 const KEY = 'best-scores'
 type Best = Partial<Record<GameId, number>>
@@ -12,47 +16,9 @@ const readBest = (): Best => {
 }
 
 /** One small drawing per game for its card. */
-function Art({ id }: { id: GameId }) {
-  const ring = (r: number, fill: string) => <circle key={r} cx="60" cy="60" r={r} fill={fill} />
-  return (
-    <svg viewBox="0 0 120 120" aria-hidden="true">
-      {id === 'shooting' && (
-        <>
-          {[ring(48, '#141414'), ring(42, '#fffdf8'), ring(29, '#f0563f'), ring(15, '#fffdf8')]}
-          <g stroke="#141414" strokeWidth="5" strokeLinecap="round" fill="none">
-            <circle cx="78" cy="46" r="17" />
-            <path d="M78 20v14M78 58v14M52 46h14M90 46h14" />
-          </g>
-        </>
-      )}
-      {id === 'arrow' && (
-        <>
-          <ellipse cx="86" cy="60" rx="20" ry="50" fill="#141414" />
-          <ellipse cx="86" cy="60" rx="17" ry="46" fill="#fffdf8" />
-          <ellipse cx="86" cy="60" rx="12" ry="33" fill="#b4d4ff" />
-          <ellipse cx="86" cy="60" rx="7" ry="19" fill="#f0563f" />
-          <path d="M8 60h74" stroke="#141414" strokeWidth="5" strokeLinecap="round" />
-          <path d="M4 49l15 11L4 71l6-11z" fill="#f0563f" />
-        </>
-      )}
-      {id === 'basketball' && (
-        <g stroke="#141414" strokeWidth="5" fill="none">
-          <circle cx="60" cy="60" r="46" fill="#f0803c" />
-          <path d="M14 60h92M60 14v92M27 28c22 18 22 46 0 64M93 28c-22 18-22 46 0 64" />
-        </g>
-      )}
-      {id === 'darts' && (
-        <>
-          {[ring(50, '#141414'), ring(42, '#fffdf8'), ring(34, '#5fae3b'), ring(28, '#fffdf8'), ring(12, '#5fae3b'), ring(6, '#f0563f')]}
-          <path d="M61 59l28-28" stroke="#141414" strokeWidth="6" strokeLinecap="round" />
-          <path d="M86 34l4-18 8 6 6 8-18 4z" fill="#f0563f" />
-        </>
-      )}
-    </svg>
-  )
-}
+const Art = ({ id }: { id: GameId }) => <svg viewBox="0 0 120 120" aria-hidden="true" dangerouslySetInnerHTML={{ __html: gameArt[id] }} />
 
-function Stage({ game, best, onScore, onBack }: { game: GameInfo; best: number; onScore: (n: number) => void; onBack: () => void }) {
+function Stage({ game, best, beat, onScore, onBack }: { game: GameInfo; best: number; beat: number; onScore: (n: number) => void; onBack: () => void }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const again = useRef<HTMLButtonElement>(null)
   const [round, setRound] = useState(0)
@@ -60,6 +26,9 @@ function Stage({ game, best, onScore, onBack }: { game: GameInfo; best: number; 
   const [left, setLeft] = useState(0)
   const [end, setEnd] = useState<{ score: number; record: boolean } | null>(null)
   const [failed, setFailed] = useState(false)
+  const [sharing, setSharing] = useState(false)
+  const [saved, setSaved] = useState<{ top: Row[]; name: string } | null>(null)
+  const ticket = useRef<Promise<string>>(undefined)
   const finish = useRef<(n: number) => void>(() => {})
   useEffect(() => {
     finish.current = (n) => {
@@ -76,6 +45,8 @@ function Stage({ game, best, onScore, onBack }: { game: GameInfo; best: number; 
     import('../games').then(
       ({ mountGame, play }) => {
         if (gone) return
+        ticket.current = startRound(game.id)
+        ticket.current.catch(() => {})
         stop = mountGame(canvas.current!, play[game.id], { score: setScore, left: setLeft, end: (n) => finish.current(n) })
         canvas.current!.focus({ preventScroll: true })
       },
@@ -90,6 +61,8 @@ function Stage({ game, best, onScore, onBack }: { game: GameInfo; best: number; 
   const restart = () => {
     setScore(0)
     setEnd(null)
+    setSharing(false)
+    setSaved(null)
     setRound(round + 1)
   }
   return (
@@ -114,23 +87,27 @@ function Stage({ game, best, onScore, onBack }: { game: GameInfo; best: number; 
         <canvas key={round} ref={canvas} tabIndex={0} aria-label={`${game.name} game. ${game.how} ${game.keys}`} />
         {failed && <p className="gs__fail">The game could not load. Check your connection and refresh the page.</p>}
         {end && (
-          <div className="gs__end" role="status">
-            <small>{end.record ? 'New best score' : 'Your score'}</small>
+          <div className="gs__end">
+            <small role="status">{beat > 0 ? (end.score > beat ? `You beat ${beat}` : `Score to beat: ${beat}`) : end.record ? 'New best score' : 'Your score'}</small>
             <strong>{end.score}</strong>
-            <div>
+            {end.score > 0 && <SaveScore game={game.id} score={end.score} ticket={ticket.current} onSaved={(top, name) => setSaved({ top, name })} />}
+            <div className="gs__go">
               <button type="button" ref={again} className="btn" onClick={restart}>
                 Play again
               </button>
-              <button type="button" className="btn gs__more" onClick={onBack}>
-                All games
+              <button type="button" className="btn gs__more" onClick={() => setSharing(true)}>
+                Share my score
               </button>
             </div>
           </div>
         )}
       </div>
+      {sharing && end && <ShareScore game={game} score={end.score} onClose={() => setSharing(false)} />}
       <p className="gs__how">
+        {beat > 0 && <strong>Score to beat: {beat}. </strong>}
         {game.how} <span>{game.keys}</span>
       </p>
+      <Leaderboard key={round} only={game.id} fresh={saved?.top} me={saved?.name} />
     </section>
   )
 }
@@ -138,10 +115,20 @@ function Stage({ game, best, onScore, onBack }: { game: GameInfo; best: number; 
 export function GamesPage() {
   const [id, setId] = useState<GameId | null>(null)
   const [best, setBest] = useState<Best>({})
+  const [beat, setBeat] = useState<{ id: GameId; score: number } | null>(null)
   const title = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
     // Read after the first render: the prerendered HTML has no scores in it.
-    queueMicrotask(() => setBest(readBest()))
+    // Shared links look like /games/?play=darts&beat=120 and open that game straight away.
+    queueMicrotask(() => {
+      setBest(readBest())
+      const q = new URLSearchParams(window.location.search)
+      const shared = games.find((g) => g.id === q.get('play'))
+      if (!shared) return
+      setId(shared.id)
+      setBeat({ id: shared.id, score: Math.min(999, Math.max(0, Math.floor(Number(q.get('beat'))) || 0)) })
+      window.history.replaceState(null, '', window.location.pathname)
+    })
   }, [])
   const save = useCallback((game: GameId, n: number) => {
     setBest((b) => {
@@ -163,7 +150,7 @@ export function GamesPage() {
   if (game) return (
     <>
       <h1 className="sr">{game.name}</h1>
-      <Stage key={game.id} game={game} best={best[game.id] ?? 0} onScore={(n) => save(game.id, n)} onBack={() => open(null)} />
+      <Stage key={game.id} game={game} best={best[game.id] ?? 0} beat={beat?.id === game.id ? beat.score : 0} onScore={(n) => save(game.id, n)} onBack={() => open(null)} />
     </>
   )
   return (
@@ -184,6 +171,7 @@ export function GamesPage() {
           </button>
         ))}
       </section>
+      <Leaderboard />
     </>
   )
 }

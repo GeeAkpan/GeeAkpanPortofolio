@@ -17,6 +17,7 @@ Deploy `dist/` anywhere. On Vercel: import the repo, framework preset **Vite**, 
 
 ```
 api/github.ts              ← Vercel function: live GitHub contribution graph, cached for 5 minutes
+api/score.ts, share.ts     ← the banner and link people share after a game (geeakpan.co/s/darts/120)
 supabase/                  ← call booking: the database tables and the `calls` function
 src/
   data/games.ts            ← names and instructions for the Games page; the games are in games/
@@ -46,6 +47,10 @@ src/
 - **Emails:** sent from `calls@geeakpan.co` with Resend. The key is the `RESEND_API_KEY` secret of the `calls` function. Without it bookings are saved but nobody is emailed.
 - **Change how the emails look:** `supabase/functions/calls/email.ts`. The wording is in `send()` in `index.ts` beside it. Deploy the function again after a change.
 - **Video room:** `meet_link` in the `call_settings` table.
+
+## Games
+
+`/games/` has four canvas games. Players can put a name and score on a public top 10 per game, kept in the `game_scores` table of the `geeakpan-co` Supabase project. **To remove an entry, delete its row.** The name filter is in `supabase/functions/scores/names.ts`.
 
 ## Common changes
 

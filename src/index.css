@@ -317,8 +317,8 @@ button.tag:hover { border-color: var(--accent); color: var(--accent); }
 .gs__end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: color-mix(in srgb, var(--c) 86%, transparent); animation: gs-in 0.4s var(--ease); }
 @keyframes gs-in { from { opacity: 0; } }
 .gs__end small { font-size: 19px; font-weight: 600; }
-.gs__end strong { margin: 4px 0 22px; font-size: clamp(96px, 16vw, 180px); font-weight: 850; line-height: 0.9; letter-spacing: -0.06em; }
-.gs__end div { display: flex; gap: 10px; }
+.gs__end strong { margin: 4px 0 18px; font-size: clamp(84px, 13vw, 150px); font-weight: 850; line-height: 0.9; letter-spacing: -0.06em; }
+.gs__go { display: flex; gap: 10px; }
 .gs__end .btn { min-height: 54px; padding: 0 26px; background: #141414; color: #fff; }
 .gs__end .gs__more { background: #fff; color: #141414; }
 .gs__how { margin: 14px 0 0; }
@@ -340,3 +340,42 @@ button.tag:hover { border-color: var(--accent); color: var(--accent); }
   .gs__bar .btn { padding: 0 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .gc, .gc svg { transition: none; } .gs__end { animation: none; } }
+
+/* Leaderboard */
+.sv { display: flex; gap: 6px; width: min(400px, calc(100% - 32px)); margin-bottom: 14px; padding: 6px; border-radius: 99px; background: #fffdf8; }
+.sv input { flex: 1; min-width: 0; padding: 0 8px 0 18px; border: 0; background: none; color: #141414; font: 500 16px var(--display); }
+.sv input::placeholder { color: #6a6b70; opacity: 1; }
+.sv:focus-within { outline: 3px solid #141414; }
+.sv input:focus { outline: none; }
+.gs__end .sv .btn { min-height: 46px; padding: 0 20px; }
+.sv__note { margin: 0 0 16px; padding: 0 16px; font-weight: 600; text-align: center; }
+.lb { margin-top: clamp(40px, 6vw, 72px); }
+.lb__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px; }
+.lb h2 { margin: 0; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; letter-spacing: -0.045em; }
+.lb__tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.lb__tabs button { min-height: 44px; padding: 0 17px; border: 0; border-radius: 99px; background: var(--chip); color: var(--ink); font: 600 15px var(--display); cursor: pointer; }
+.lb__tabs button[aria-pressed='true'] { background: var(--c); color: #141414; }
+.lb ol { display: grid; grid-template-rows: repeat(5, auto); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0 40px; margin: 0; padding: 0; list-style: none; }
+.lb li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; min-height: 58px; border-bottom: 1px solid var(--line); font-size: 18px; }
+.lb li i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font: 700 15px var(--display); color: var(--muted); }
+.lb li:nth-child(-n + 3) i { background: var(--c); color: #141414; }
+.lb li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.lb li b { font-size: 21px; letter-spacing: -0.03em; }
+.lb li.is-me { margin-inline: -12px; padding-inline: 12px; border-radius: 16px; border-color: transparent; background: var(--c); color: #141414; }
+.lb li.is-me i { background: #141414; color: #fff; }
+.lb > p { margin: 0; color: var(--muted); }
+@media (max-width: 760px) { .lb ol { grid-auto-flow: row; grid-template-rows: none; } .lb li { min-height: 52px; } }
+
+/* Share a score */
+.sb { width: min(680px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 0; border-radius: 30px; background: var(--bg); color: var(--ink); }
+.sb::backdrop { background: #0e0f12b3; }
+.sb[open] { animation: gs-in 0.25s var(--ease); }
+.sb > div { padding: clamp(16px, 3vw, 26px); }
+.sb__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.sb h2 { margin: 0; font-size: 26px; letter-spacing: -0.035em; }
+.sb__top .btn { width: 44px; min-height: 44px; padding: 0; font-size: 24px; line-height: 1; }
+.sb__pic { aspect-ratio: 1200 / 630; display: grid; place-items: center; overflow: hidden; border-radius: 18px; color: #141414; }
+.sb__pic img { display: block; width: 100%; height: auto; }
+.sb__pic p { margin: 0; padding: 20px; font-weight: 600; text-align: center; }
+.sb__go { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.sb__go .btn { flex: 1 1 150px; }
