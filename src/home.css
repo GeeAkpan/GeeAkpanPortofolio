@@ -23,11 +23,36 @@
 .nv a { flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 13px; font-size: 15px; font-weight: 500; text-decoration: none; white-space: nowrap; border-radius: 99px; transition: color 0.2s; }
 .nv a.lit { color: #141414; }
 @media (max-width: 1120px) { .nv a { padding: 0 8px; } }
+.mn__btn, .mn { display: none; }
 @media (max-width: 1020px) {
-  .nv a { padding: 0 13px; }
-  .hd__in { flex-wrap: wrap; padding-block: 10px; row-gap: 4px; }
-  .nv { order: 9; width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .hd__in { min-height: 64px; }
+  .nv, .hd .hd__theme { display: none; }
+  .hd .mn__btn { position: relative; display: block; flex: none; width: 44px; padding: 0; }
+  .mn__btn i { position: absolute; left: 13px; top: 21px; width: 18px; height: 2.5px; border-radius: 2px; background: currentColor; translate: 0 -3.5px; transition: translate 0.25s var(--ease), rotate 0.25s var(--ease); }
+  .mn__btn i + i { translate: 0 3.5px; }
+  .mn__btn[aria-expanded='true'] i { translate: 0 0; rotate: 45deg; }
+  .mn__btn[aria-expanded='true'] i + i { rotate: -45deg; }
+  .is-menu { overflow: hidden; }
+  .is-menu .hd { background: var(--bg); }
+  /* bands overlap like a stack of cards */
+  .mn:not([hidden]) { position: absolute; top: 100%; left: 0; right: 0; height: calc(100vh - 64px); height: calc(100dvh - 64px); display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); }
+  .mn a { text-decoration: none; }
+  .mn__role { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; min-height: 86px; margin-bottom: -26px; padding: 12px max(20px, 3.5vw) 38px; border-radius: 28px 28px 0 0; color: #141414; animation: mn-in 0.45s var(--ease) backwards; animation-delay: calc(var(--i) * 35ms); }
+  .mn__role:hover { color: #141414; }
+  .mn__role b { font-size: clamp(27px, 5.2vh, 46px); font-weight: 800; line-height: 1.05; letter-spacing: -0.045em; }
+  .mn__role span { margin-top: 3px; font-size: 15px; line-height: 1.3; }
+  .mn__role[aria-current] b::after { content: ''; display: inline-block; width: 0.3em; height: 0.3em; margin-left: 0.25em; border-radius: 50%; background: #141414; vertical-align: 0.12em; }
+  .mn__more { flex: none; position: relative; display: flex; gap: 8px; padding: 16px max(16px, 3.5vw) max(16px, env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; background: #141414; animation: mn-in 0.45s var(--ease) backwards; animation-delay: calc(var(--i) * 35ms); }
+  .mn__more a, .mn__more button { display: grid; place-items: center; min-height: 54px; border: 0; border-radius: 99px; background: #ffffff1c; color: #f8f8f6; font: 600 17px var(--display); cursor: pointer; }
+  .mn__more a { flex: 1; }
+  .mn__more a[aria-current] { background: #f8f8f6; color: #141414; }
+  .mn__more button { width: 54px; }
+  .mn__more svg { width: 22px; }
+  .mn :focus-visible { outline: 3px solid #141414; outline-offset: -8px; border-radius: 20px; }
+  .mn__more :focus-visible { outline-color: var(--engineering); outline-offset: 2px; border-radius: 99px; }
+  @keyframes mn-in { from { translate: 0 60px; opacity: 0; } }
 }
+@media (prefers-reduced-motion: reduce) { .mn__role, .mn__more { animation: none; } .mn__btn i { transition: none; } }
 @media (max-width: 480px) { .hd__logo svg { height: 25px; } }
 @media (max-width: 379px) { .hd__logo svg { height: 21px; } }
 @media (max-width: 345px) { .hd__logo svg { height: 18px; } .hd__in { column-gap: 6px; } .hd .btn { padding: 0 13px; font-size: 14px; } }
