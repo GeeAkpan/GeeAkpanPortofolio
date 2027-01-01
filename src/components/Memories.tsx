@@ -54,7 +54,7 @@ function MemoryCard({ memory, onOpen }: { memory: Memory; onOpen: (i: number) =>
   return (
     <article className="memory">
       <button type="button" className="memory__cover" onClick={() => onOpen(0)} aria-label={`View photos from ${memory.title}`}>
-        <img src={cover} alt={`Godswill Akpan speaking at ${memory.title}, ${memory.place}`} loading="lazy" decoding="async" />
+        <img src={cover} alt={`Godswill Akpan speaking at ${memory.title}, ${memory.place}`} loading="lazy" decoding="async" style={{ objectPosition: memory.focus }} />
         <span className="memory__kind">{memory.kind}</span>
         {memory.photos.length > 1 && <span className="memory__count">{memory.photos.length} photos</span>}
       </button>
@@ -62,7 +62,7 @@ function MemoryCard({ memory, onOpen }: { memory: Memory; onOpen: (i: number) =>
         <div className="memory__thumbs">
           {rest.slice(0, 3).map((src, i) => (
             <button key={src} type="button" onClick={() => onOpen(i + 1)} aria-label={`View photo ${i + 2} from ${memory.title}`}>
-              <img src={src} alt={`${memory.title}, photo ${i + 2}`} loading="lazy" decoding="async" />
+              <img src={src} alt={`${memory.title}, photo ${i + 2}`} loading="lazy" decoding="async" style={{ objectPosition: memory.focus }} />
             </button>
           ))}
         </div>
@@ -104,7 +104,7 @@ export function MemoriesPage() {
         <p className="eyebrow">Memories</p>
         <h1 className="role-title">Speaking engagements</h1>
         <p>
-          Keynotes, workshops, meetups, radio and podcasts: places I've spoken about product, growth, building and careers in tech, including Web3. Click any photo to see
+          Keynotes, workshops, meetups, radio and podcasts: places I've spoken about product, growth, building and careers in tech, including Web3, and the teachings I give in church. Click any photo to see
           it full size.
         </p>
         <a className="btn btn--ink" href={href('speaking')}>

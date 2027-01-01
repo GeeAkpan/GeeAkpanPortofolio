@@ -64,7 +64,7 @@ export const pages: PageMeta[] = [
     path: '/memories/',
     title: `Speaking Engagements | ${name}`,
     description:
-      "Keynotes, workshops, meetups, radio and podcasts by Godswill Akpan, host of Innovate'24 and '25: Growth Masterclass Uyo, Alchemy, Arbitrum and Shardeum.",
+      "Keynotes, workshops, meetups, radio and podcasts by Godswill Akpan, host of Innovate'24 and '25: Growth Masterclass Uyo, Alchemy, Arbitrum and church teachings.",
   },
   {
     id: 'speaking',
