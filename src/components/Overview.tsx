@@ -5,6 +5,7 @@ import { RoleCards } from '../home/RoleCards'
 import { Tools } from '../home/Tools'
 import { GitHub } from '../home/GitHub'
 import { MemoryStack } from '../home/MemoryStack'
+import { Stage } from '../home/Stage'
 import { Latest } from '../home/Latest'
 import { Shelf } from '../home/Shelf'
 
@@ -19,6 +20,7 @@ export function Overview() {
       <Tools />
       <GitHub />
       <MemoryStack />
+      <Stage />
       <Latest />
       <Shelf />
     </div>

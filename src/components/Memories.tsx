@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { memories, type Memory } from '../data/memories'
-import { Contact } from './Contact'
+import { href } from '../data/seo'
 
 type Open = { memory: Memory; index: number } | null
 
@@ -107,7 +107,9 @@ export function MemoriesPage() {
           Keynotes, workshops, meetups, radio and podcasts: places I've spoken about product, growth, building and careers in tech, including Web3. Click any photo to see
           it full size.
         </p>
-        <Contact />
+        <a className="btn btn--ink" href={href('speaking')}>
+          Book me to speak
+        </a>
       </div>
       <section>
         <div className="sec-head">

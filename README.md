@@ -54,6 +54,10 @@ src/
 
 Shared results live at `/s/<game>/<score or level>/`; the banner is drawn by `api/score.ts`.
 
+## Speaking requests
+
+`/speaking/` is the form for booking a talk (`src/components/Speaking.tsx`, options in `src/data/speaking.ts`). Requests go through the `speaking` function in Supabase into the `speaking_requests` table, and by email to Godswill with a copy to the organiser. If you change the formats, topics or sizes, change them in `supabase/functions/speaking/index.ts` too. That function also uses `supabase/functions/calls/email.ts`.
+
 ## Common changes
 
 - **Add a project:** add an object to the right section's `items` in `content.ts`. Fields: `when`, `name`, `role?`, `link?`, `text`, `bullets?`, `tags?`.
