@@ -67,6 +67,13 @@ export const pages: PageMeta[] = [
       "Keynotes, workshops, meetups, radio and podcasts by Godswill Akpan, host of Innovate'24 and '25: Growth Masterclass Uyo, Alchemy, Arbitrum and Shardeum.",
   },
   {
+    id: 'speaking',
+    path: '/speaking/',
+    title: `Book a Speaker | ${name}`,
+    description:
+      "Book Godswill Akpan, host of Innovate'24 and '25, for a keynote, workshop, panel or podcast on product, growth, community and careers in tech.",
+  },
+  {
     id: 'games',
     path: '/games/',
     title: `Games | ${name}`,

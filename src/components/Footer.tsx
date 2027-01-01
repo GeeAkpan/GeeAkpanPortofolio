@@ -41,8 +41,8 @@ export function Footer({ route }: { route: string }) {
         </div>
         <div className="ft__end">
           <Wordmark className="ft__logo" />
-          <p>
-            © 2026 {profile.first} {profile.last}
+          <p suppressHydrationWarning>
+            © {new Date().getFullYear()} {profile.first} {profile.last}
           </p>
           <button type="button" className="ft__up" data-magnet="" onClick={() => window.scrollTo({ top: 0 })} aria-label="Back to top">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

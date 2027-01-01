@@ -17,6 +17,7 @@ const items: Item[] = [
   { id: 'engineering', label: 'Engineering', from: 'engineering', to: 'product', icon: <path d="m16 18 6-6-6-6M8 6l-6 6 6 6" /> },
   { id: 'writing', label: 'Writing', from: 'growth', to: 'devrel', icon: <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /> },
   { id: 'memories', label: 'Memories', from: 'community', to: 'product', icon: <path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM9 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM21 15l-3.1-3.1a2 2 0 0 0-2.8 0L6 21" /> },
+  { id: 'speaking', label: 'Speaking', from: 'product', to: 'engineering', icon: <path d="M12 2a3 3 0 0 1 3 3v7a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3ZM19 10v2a7 7 0 0 1-14 0v-2M12 19v3M8 22h8" /> },
   { id: 'games', label: 'Games', from: 'engineering', to: 'growth', icon: <path d="M6 11h4M8 9v4M15 12h.01M18 10h.01M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.42.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.54-.6-6.58-.7-7.41A4 4 0 0 0 17.32 5Z" /> },
 ]
 
@@ -93,6 +94,9 @@ function Menu({ route, theme, toggle }: { route: string; theme: string; toggle: 
           </a>
           <a href={href('memories')} aria-current={at('memories')} onClick={close}>
             Memories
+          </a>
+          <a href={href('speaking')} aria-current={at('speaking')} onClick={close}>
+            Speaking
           </a>
           <a href={href('games')} aria-current={at('games')} onClick={close}>
             Games
