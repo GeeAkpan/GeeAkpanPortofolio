@@ -19,6 +19,9 @@ import m6 from '../assets/home/m6.jpg'
 import m7 from '../assets/home/m7.jpg'
 import m8 from '../assets/home/m8.jpg'
 import m9 from '../assets/home/m9.jpg'
+import m10 from '../assets/home/m10.jpg'
+import m11 from '../assets/home/m11.jpg'
+import m12 from '../assets/home/m12.jpg'
 import type { ToolKey } from './toolLogos'
 
 export type Highlight = {
@@ -63,6 +66,9 @@ export const stackCovers: Record<string, string> = {
   radio: m7,
   podcast: m8,
   'keynote-hall': m9,
+  heralds: m10,
+  doxazo: m11,
+  'no-more-booths': m12,
 }
 
 export type Kit = { role: RoleId; title: string; logos: ToolKey[]; more: string[]; wide?: boolean }

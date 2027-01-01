@@ -1,11 +1,14 @@
 import { useRef, useState, type CSSProperties, type FormEvent } from 'react'
 import cut from '../assets/home/cut-bw.webp'
 import { profile } from '../data/content'
+import { stackCovers } from '../data/home'
+import { memories } from '../data/memories'
 import { href } from '../data/seo'
 import { ServerError } from '../data/server'
 import { formats, sendRequest, sizes, topics, type Request } from '../data/speaking'
 
 const blank: Request = { formats: [], topics: [], event: '', date: '', place: '', size: '', budget: '', about: '', name: '', email: '', org: '' }
+const shown = ['innovate-24', 'growth-masterclass', 'heralds', 'doxazo'].map((id) => memories.find((m) => m.id === id)!)
 const problems: Record<string, string> = {
   limit: 'You have sent a few requests today. Email me directly and I will see it there.',
   date: 'That date has passed. Pick another one, or leave it empty.',
@@ -209,6 +212,22 @@ export function SpeakingPage() {
             </button>
           </form>
         )}
+      </section>
+
+      <section className="spk__seen">
+        <h2>Where I've spoken</h2>
+        <ul>
+          {shown.map((m) => (
+            <li key={m.id}>
+              <img src={stackCovers[m.id]} alt={`Godswill at ${m.title}, ${m.place}`} loading="lazy" decoding="async" />
+              <b>{m.title}</b>
+              <span>{m.place}</span>
+            </li>
+          ))}
+        </ul>
+        <a className="btn btn--soft" href={href('memories')}>
+          See all {memories.length} events
+        </a>
       </section>
     </>
   )
