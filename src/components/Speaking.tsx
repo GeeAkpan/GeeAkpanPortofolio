@@ -80,7 +80,7 @@ export function SpeakingPage() {
         <p>
           {sent
             ? `${sent.emailed ? `A copy is in your inbox at ${r.email}.` : 'I have your request.'} I'll reply there about ${r.event}. Your reference is ${sent.ref}.`
-            : "I speak about product, growth, community and careers in tech. I hosted Innovate'24 for more than 1,700 people and Innovate'25 for more than 5,000."}
+            : "I speak about product, growth, community and careers in tech, and I speak at faith events. I hosted Innovate'24 for more than 1,700 people and Innovate'25 for more than 5,000."}
         </p>
         {!sent && (
           <a className="spk__past" href={href('memories')}>

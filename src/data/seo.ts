@@ -71,7 +71,7 @@ export const pages: PageMeta[] = [
     path: '/speaking/',
     title: `Book a Speaker | ${name}`,
     description:
-      "Book Godswill Akpan, host of Innovate'24 and '25, for a keynote, workshop, panel or podcast on product, growth, community and careers in tech.",
+      "Book Godswill Akpan, host of Innovate'24 and '25, for a keynote, workshop, panel or faith event, on product, growth, community and careers in tech.",
   },
   {
     id: 'games',

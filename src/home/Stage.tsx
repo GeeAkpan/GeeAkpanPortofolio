@@ -9,7 +9,7 @@ export function Stage() {
         <img src={hall} width="1400" height="933" alt="Godswill on stage in front of a full two-level hall at the Growth Masterclass in Uyo" loading="lazy" decoding="async" />
         <div>
           <h2>Put me on your stage</h2>
-          <p>Keynotes, workshops, panels and hosting, on product, growth, community and careers in tech.</p>
+          <p>Keynotes, workshops, panels and hosting, on product, growth, community and careers in tech. Faith events too.</p>
           <a className="btn" href={href('speaking')}>
             Book me to speak
           </a>

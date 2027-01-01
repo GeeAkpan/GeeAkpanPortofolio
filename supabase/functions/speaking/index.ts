@@ -7,7 +7,7 @@ const db = createClient(Deno.env.get('SUPABASE_URL')!, SECRET)
 const OWNER = 'godswillakp18@gmail.com'
 const FROM = 'Godswill Akpan <calls@geeakpan.co>'
 const FORMATS: Record<string, string> = { keynote: 'Keynote', host: 'Host', workshop: 'Workshop', panel: 'Panel', podcast: 'Podcast or radio', online: 'Online session' }
-const TOPICS = ['Product management', 'Growth marketing', 'Community building', 'Careers in tech', 'Developer relations', 'Web3 and blockchain', 'Something else']
+const TOPICS = ['Product management', 'Growth marketing', 'Community building', 'Careers in tech', 'Developer relations', 'Web3 and blockchain', 'Faith events', 'Something else']
 const SIZES = ['Under 50', '50 to 200', '200 to 1,000', 'Over 1,000']
 const A_DAY = 3
 

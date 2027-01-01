@@ -12,7 +12,7 @@ export const formats: Format[] = [
   { id: 'podcast', name: 'Podcast or radio', text: 'In your studio or over a call', role: 'growth', photo: stackCovers.radio, at: '40% 60%' },
   { id: 'online', name: 'Online session', text: 'A talk or class over video', role: 'engineering', photo: photos.deskSmile.src, at: '50% 24%' },
 ]
-export const topics = ['Product management', 'Growth marketing', 'Community building', 'Careers in tech', 'Developer relations', 'Web3 and blockchain', 'Something else']
+export const topics = ['Product management', 'Growth marketing', 'Community building', 'Careers in tech', 'Developer relations', 'Web3 and blockchain', 'Faith events', 'Something else']
 export const sizes = ['Under 50', '50 to 200', '200 to 1,000', 'Over 1,000']
 
 export type Request = { formats: string[]; topics: string[]; event: string; date: string; place: string; size: string; budget: string; about: string; name: string; email: string; org: string }
